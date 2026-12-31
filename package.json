@@ -1,0 +1,36 @@
+{
+  "name": "iknow-front",
+  "private": true,
+  "scripts": {
+    "build": "pnpm -r --if-present run build",
+    "test": "pnpm --filter \"./packages/*\" build && node --test tests/*.test.mjs && node --conditions=react-server --test tests/health-config.server.mjs",
+    "check": "node tools/contract.mjs && pnpm format:check && pnpm run lint && pnpm build && pnpm lint:types && pnpm api:check && pnpm test && pnpm test:bff && node --test tests/package.integration.mjs",
+    "size": "node tools/size.mjs",
+    "start": "pnpm --filter @iknow-front/example start",
+    "test:bff": "node --test --test-force-exit tests/bff.integration.mjs tests/workflow-bff.integration.mjs",
+    "test:e2e": "playwright test",
+    "test:spring": "node --test --test-force-exit --test-concurrency=1 tests/spring.integration.mjs tests/workflow-spring.integration.mjs",
+    "lint": "node tools/boundaries.mjs && oxlint --deny-warnings --report-unused-disable-directives-severity error .",
+    "api:check": "node tools/package-api.mjs",
+    "api:generate": "node tools/contract.mjs --write",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "lint:types": "oxlint --type-aware --ignore-pattern \"**/*.mjs\" --deny-warnings --report-unused-disable-directives-severity error ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.60.0",
+    "@types/node": "24.19.4",
+    "dependency-cruiser": "18.9.1",
+    "esbuild": "0.28.2",
+    "openapi-typescript": "7.10.1",
+    "oxfmt": "~0.81.0",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.32.1"
+}

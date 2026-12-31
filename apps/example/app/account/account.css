@@ -1,0 +1,74 @@
+.account {
+  max-inline-size: var(--iknow-account-width);
+  padding-block-start: clamp(var(--iknow-space-32), 7vh, var(--iknow-space-80));
+}
+.account-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--iknow-space-16);
+}
+.account h1 {
+  font-size: var(--iknow-text-title);
+}
+.account h2 {
+  font-size: var(--iknow-text-section);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.account-title span {
+  flex-shrink: 0;
+  color: var(--iknow-action);
+}
+.account section {
+  margin-block-end: var(--iknow-space-16);
+  padding: clamp(var(--iknow-space-16), 4vw, var(--iknow-space-28));
+}
+.account form {
+  display: grid;
+  gap: var(--iknow-space-20);
+  grid-template-columns: minmax(0, 1fr);
+}
+.account select {
+  display: block;
+  inline-size: 100%;
+  font: inherit;
+  padding: var(--iknow-space-12);
+  margin-block-start: var(--iknow-space-8);
+}
+.account summary,
+.account form + button,
+.account details form {
+  margin-block-start: var(--iknow-space-20);
+}
+.account summary,
+.account-link {
+  cursor: pointer;
+  color: var(--iknow-action);
+}
+.account-link {
+  background: none;
+  border: 0;
+  padding: var(--iknow-space-8) 0;
+  text-decoration: underline;
+  font: inherit;
+}
+.account [role='status'] {
+  min-block-size: 1.5em;
+}
+
+.account input[type='checkbox'] {
+  inline-size: var(--iknow-space-24);
+  block-size: var(--iknow-space-24);
+  flex: none;
+}
+.account label:has(input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--iknow-control-height);
+}
+.account details,
+.account select {
+  min-inline-size: 0;
+}

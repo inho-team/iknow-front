@@ -1,0 +1,93 @@
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  background: var(--iknow-bg);
+}
+
+.site-header {
+  border-block-end: 1px solid var(--iknow-border);
+  background: var(--iknow-surface);
+}
+
+.site-header__inner {
+  max-inline-size: var(--iknow-page-width);
+  margin-inline: auto;
+  padding: var(--iknow-space-16) clamp(var(--iknow-space-16), 5vw, var(--iknow-space-40));
+  color: var(--iknow-action);
+  font-size: var(--iknow-text-section);
+  font-weight: 800;
+  letter-spacing: var(--iknow-text-display-tracking);
+}
+
+.status-page {
+  max-inline-size: var(--iknow-page-width);
+  margin-inline: auto;
+  padding: clamp(var(--iknow-space-40), 9vw, var(--iknow-space-96))
+    clamp(var(--iknow-space-16), 5vw, var(--iknow-space-40)) var(--iknow-space-48);
+}
+
+.status-page h1 {
+  margin: 0;
+  font-size: clamp(var(--iknow-text-title), 1.55rem + 2.4vw, var(--iknow-text-display));
+  line-height: var(--iknow-text-display-leading);
+  letter-spacing: var(--iknow-text-display-tracking);
+}
+
+.status-page__description {
+  margin: var(--iknow-space-12) 0 var(--iknow-space-28);
+  color: var(--iknow-muted);
+}
+
+.health-panel {
+  max-inline-size: var(--iknow-panel-width);
+  padding: clamp(var(--iknow-space-20), 4vw, var(--iknow-space-32));
+}
+
+.health-panel h2 {
+  margin: 0;
+  padding-block-end: var(--iknow-space-16);
+  border-block-end: 1px solid var(--iknow-border);
+  font-size: var(--iknow-text-section);
+}
+
+.health-check {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--iknow-space-16) var(--iknow-space-24);
+  align-items: end;
+  justify-content: space-between;
+  margin-block-start: var(--iknow-space-16);
+}
+
+.health-message {
+  flex: 1 1 var(--iknow-message-width);
+  min-inline-size: 0;
+}
+
+.health-message p {
+  margin: var(--iknow-space-8) 0 0;
+  color: var(--iknow-muted);
+}
+
+/* 고정 분기점과 유동 글자 크기 계산에만 rem 사용 */
+@media (max-width: 34rem) {
+  .health-refresh-button {
+    inline-size: 100%;
+  }
+}
+
+.route-error__title {
+  margin: 0 0 var(--iknow-space-12);
+  font-size: var(--iknow-text-section);
+}
+
+.route-error__title:focus {
+  outline: none;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--iknow-space-16);
+  justify-content: center;
+}

@@ -1,0 +1,126 @@
+name: Development standards
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Reject private network addresses
+        run: |
+          pattern='[[:alnum:]-]+\.ts\.net\b|\b(10\.[0-9]{1,3}|192\.168|172\.(1[6-9]|2[0-9]|3[01])|100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7]))\.[0-9]{1,3}\.[0-9]{1,3}\b'
+          if git grep -IilE "$pattern"; then
+            echo "::error::Remove private network addresses from the listed files."
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
+      - name: Compare BFF and package contracts with the PR base
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git cat-file -e "$BASE_SHA^{commit}"
+          if git cat-file -e "$BASE_SHA:contracts/package-api.json" 2>/dev/null; then
+            git show "$BASE_SHA:contracts/package-api.json" > "$RUNNER_TEMP/package-api.json"
+            echo "PACKAGE_API_BASE=$RUNNER_TEMP/package-api.json" >> "$GITHUB_ENV"
+          else
+            # Bootstrap only from the unchanged package sources of the PR base.
+            git diff --exit-code "$BASE_SHA" HEAD -- packages/core packages/ui
+          fi
+          if git cat-file -e "$BASE_SHA:contracts/openapi.json" 2>/dev/null; then
+            git show "$BASE_SHA:contracts/openapi.json" > "$RUNNER_TEMP/base.json"
+            echo "API_BASE=$RUNNER_TEMP/base.json" >> "$GITHUB_ENV"
+          fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+      - run: npm install --global pnpm@10.32.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm licenses list --json | node tools/licenses.mjs
+      - run: pnpm check
+      - run: pnpm size
+      - name: Install browser engines
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - name: Check the service status page in Chromium, Firefox and WebKit
+        id: browser_tests
+        run: pnpm test:e2e
+      - name: Check opt-in approval dashboards and isolated bundles
+        env:
+          EXAMPLE_APPROVALS: '1'
+        run: |
+          pnpm --filter "./apps/example" build
+          pnpm exec playwright test --config playwright.approvals.config.mjs
+      - name: Upload browser test diagnostics
+        if: failure() && steps.browser_tests.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: browser-test-results
+          path: test-results/
+  spring-integration:
+    name: Next.js and Spring Boot readiness, accounts and load
+    env:
+      SPRING_FIXTURE_TAG: source
+      SPRING_FIXTURE_SHA256: unused
+      SPRING_SOURCE: a8522d902dcdf14dc7da6bf283fa5483d5992e1a
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: frontend
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: env.SPRING_FIXTURE_TAG == 'source'
+        with:
+          repository: inho-team/iknow-back
+          ref: ${{ env.SPRING_SOURCE }}
+          path: backend
+          persist-credentials: false
+      - name: Build Spring Boot from the pinned public revision
+        if: env.SPRING_FIXTURE_TAG == 'source'
+        working-directory: backend
+        run: |
+          ./spring/gradlew -p spring publishAllPublicationsToCandidateRepository
+          ./spring/gradlew -p spring/example "-PiknowRepository=file://$PWD/spring/build/repository" -Pstorage=mybatis -PwithActuator=true :core:application:bootJar
+          cp spring/example/core/application/build/libs/application.jar "$RUNNER_TEMP/application.jar"
+      - name: Download the verified Spring Boot consumer
+        if: env.SPRING_FIXTURE_TAG != 'source'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$SPRING_FIXTURE_TAG" --repo "$GITHUB_REPOSITORY" --pattern application.jar --dir "$RUNNER_TEMP"
+          printf '%s  %s\n' "$SPRING_FIXTURE_SHA256" "$RUNNER_TEMP/application.jar" | sha256sum --check --strict
+      - name: Build the Next.js consumer
+        working-directory: frontend
+        run: |
+          npm install --global pnpm@10.32.1
+          pnpm install --frozen-lockfile
+          pnpm build
+          pnpm exec playwright install --with-deps chromium
+      - name: Verify recovery, sessions, organization access, reports and bounded load
+        working-directory: frontend
+        env:
+          TEST_WORKFLOWS: '1'
+          TEST_WORKFLOW_LOAD: '1'
+          SPRING_BOOT_JAR: ${{ runner.temp }}/application.jar
+        run: pnpm test:spring

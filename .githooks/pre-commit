@@ -1,0 +1,9 @@
+#!/bin/sh
+# Codex·Claude Code·사람 모두가 쓰는 공통 가드입니다. .githooks/README.md를 보세요.
+set -eu
+if ! command -v node >/dev/null 2>&1; then
+  echo "[agent-guard] node를 찾지 못해 pre-commit 가드를 건너뜁니다." >&2
+  exit 0
+fi
+root=$(git rev-parse --show-toplevel)
+exec node "$root/tools/agent-guard.mjs" --pre-commit

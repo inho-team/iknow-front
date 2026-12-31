@@ -1,0 +1,13 @@
+@layer iknow-base {
+  :where([data-iknow-base]) {
+    color: var(--iknow-ink);
+    font-family: var(--iknow-font);
+    font-size: var(--iknow-body-size);
+    line-height: var(--iknow-body-leading);
+  }
+
+  :where([data-iknow-base]:lang(ko)) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+}

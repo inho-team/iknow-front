@@ -1,0 +1,21 @@
+{
+  "printWidth": 120,
+  "trailingComma": "none",
+  "singleQuote": true,
+  "semi": true,
+  "tabWidth": 2,
+  "ignorePatterns": [
+    "**/*.md",
+    "contracts/**",
+    "apps/example/features/approvals/upstream.d.ts",
+    "apps/example/features/workflows/api.d.ts",
+    "apps/example/features/workflows/upstream.d.ts",
+    "**/next-env.d.ts",
+    "pnpm-lock.yaml",
+    "**/.next/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/test-results/**",
+    "**/playwright-report/**"
+  ]
+}

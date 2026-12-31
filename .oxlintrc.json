@@ -1,0 +1,119 @@
+{
+  "plugins": ["typescript", "oxc", "unicorn", "react", "nextjs"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "typescript/ban-ts-comment": "error",
+    "no-debugger": "error",
+    "no-empty": "error",
+    "no-throw-literal": "error"
+  },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/.next/**",
+    "**/build/**",
+    "**/.gradle/**",
+    "**/next-env.d.ts",
+    "apps/example/features/approvals/upstream.d.ts",
+    "apps/example/features/workflows/api.d.ts",
+    "apps/example/features/workflows/upstream.d.ts"
+  ],
+  "overrides": [
+    {
+      "files": ["apps/**/*.{ts,tsx}", "packages/**/*.{ts,tsx}"],
+      "rules": {
+        "typescript/no-floating-promises": "error",
+        "typescript/no-misused-promises": "error",
+        "typescript/await-thenable": "error",
+        "typescript/no-unnecessary-condition": "error",
+        "max-lines-per-function": [
+          "error",
+          {
+            "max": 60,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ],
+        "max-lines": ["error", 220],
+        "complexity": ["error", 12],
+        "max-depth": ["error", 4],
+        "max-params": ["error", 5]
+      }
+    },
+    {
+      "files": ["apps/example/app/account/account.tsx"],
+      "rules": {
+        "max-lines-per-function": [
+          "error",
+          {
+            "max": 190,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ],
+        "complexity": ["error", 20]
+      }
+    },
+    {
+      "files": ["apps/example/features/workflows/server.ts"],
+      "rules": {
+        "max-lines-per-function": [
+          "error",
+          {
+            "max": 177,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ],
+        "max-lines": ["error", 241],
+        "complexity": ["error", 55]
+      }
+    },
+    {
+      "files": ["apps/example/features/workflows/guard.ts"],
+      "rules": {
+        "max-lines-per-function": [
+          "error",
+          {
+            "max": 60,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ],
+        "max-lines": ["error", 220],
+        "complexity": ["error", 18]
+      }
+    },
+    {
+      "files": ["packages/core/src/browser.ts"],
+      "rules": {
+        "max-lines-per-function": [
+          "error",
+          {
+            "max": 73,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ],
+        "max-lines": ["error", 220],
+        "complexity": ["error", 23]
+      }
+    },
+    {
+      "files": ["apps/example/app/account/use-account.ts"],
+      "rules": {
+        "max-lines-per-function": [
+          "error",
+          {
+            "max": 90,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ],
+        "complexity": ["error", 21]
+      }
+    }
+  ]
+}
