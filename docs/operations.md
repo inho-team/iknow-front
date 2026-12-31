@@ -44,7 +44,7 @@ Spring은 같은 DB의 인스턴스에서 최초 요청부터 고정 시간 구�
 2. 프런트엔드에서는 [개발 및 오류 수정 기준](development.md)에 따라 백엔드 커밋을 고정합니다. 릴리스 파일을 사용하면 SHA-256도 검증합니다.
 3. PR에서는 준비 상태, 가입과 로그인, 조직 권한, 보고서와 부하 검사를 실행합니다. 테스트용 가입 설정은 운영 설정과 분리합니다.
 4. 장애 시 /health와 /ready를 구분하고 요청 ID로 경로를 확인합니다. 보고서 워커 장애 시 신규 생성 요청을 제한하고 큐와 DB 상태를 점검합니다. 이미 등록된 작업은 같은 키로 조회하거나 재시도합니다. 대기 작업을 일괄 삭제하지 않습니다.
-5. 배포 전 운영 책임자가 가입 대상, 한도 적용 증거, 보존 기간, 복원 검사와 직전 정상 버전을 기록합니다. 실패 시 이전에 검증한 태그와 체크섬을 함께 복구합니다. 스키마 복구는 [백엔드 이관 절차](https://github.com/inho-team/iknow-back/blob/03539b0/docs/workflows.md)를 따릅니다.
+5. 배포 전 운영 책임자가 가입 대상, 한도 적용 증거, 보존 기간, 복원 검사와 직전 정상 버전을 기록합니다. 실패 시 이전에 검증한 태그와 체크섬을 함께 복구합니다. 스키마 복구는 [백엔드 이관 절차](https://github.com/inho-team/iknow-back/blob/a8522d902dcdf14dc7da6bf283fa5483d5992e1a/docs/workflows.md)를 따릅니다.
 
 로그인 시도 제한 설계에는 [OWASP 인증 지침](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#login-throttling)을 참고했습니다. 로그 제외 대상은 [OWASP 로깅 지침](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html#data-to-exclude)을 참고했습니다. 요청 한도와 보존 기간은 이 예제의 운영 기준입니다.
 
