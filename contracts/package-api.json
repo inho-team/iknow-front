@@ -1,7 +1,7 @@
 {
   "core": {
     "name": "@inho-team/iknow-front",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "exports": {
       ".": "module",
       "./browser": "module",
@@ -9,11 +9,11 @@
       "./browser:BffError": "export declare class BffError extends Error {\n    name: string;\n    readonly code: BffErrorCode;\n    readonly status: number | undefined;\n    readonly retryAfter: number | undefined;\n    readonly problem: BffProblem | undefined;\n    constructor(code: BffErrorCode, message: string, options?: ErrorOptions & {\n        status?: number;\n        retryAfter?: number;\n        problem?: BffProblem;\n    });\n}",
       "./browser:BffErrorCode": "export type BffErrorCode = 'BFF_HTTP' | 'BFF_JSON' | 'BFF_NETWORK' | 'BFF_TIMEOUT';",
       "./browser:BffProblem": "export type BffProblem = {\n    type?: string;\n    title?: string;\n    status?: number;\n    detail?: string;\n    code?: string;\n    errors?: {\n        field: string;\n        code: string;\n        message?: string;\n    }[];\n};",
-      "./browser:BffReadOptions": "export type BffReadOptions = {\n    signal?: AbortSignal;\n    timeoutMs?: number;\n    method?: 'GET' | 'POST' | 'PUT' | 'DELETE';\n    json?: object;\n};",
+      "./browser:BffReadOptions": "export type BffReadOptions = {\n    signal?: AbortSignal;\n    timeoutMs?: number;\n    method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';\n    json?: object;\n    pathPrefix?: string;\n};",
       "./browser:Result": "type-only\nexport type Result<T, E> = {\n    ok: true;\n    data: T;\n} | {\n    ok: false;\n    error: E;\n};",
       "./browser:err": "err: <E>(error: E) => Result<never, E>",
       "./browser:ok": "ok: <T>(data: T) => Result<T, never>",
-      "./browser:readBffJson": "export declare function readBffJson<T>(path: string, decode: (body: unknown) => T, request?: typeof fetch, { signal, method, json, timeoutMs }?: BffReadOptions): Promise<T>;",
+      "./browser:readBffJson": "export declare function readBffJson<T>(path: string, decode: (body: unknown) => T, request?: typeof fetch, { signal, method, json, timeoutMs, pathPrefix }?: BffReadOptions): Promise<T>;",
       "./browser:readBffResult": "export declare function readBffResult<T>(path: string, decode: (body: unknown) => T, request?: typeof fetch, options?: BffReadOptions): Promise<Result<T, BffError>>;",
       "./browser:settled": "export declare function settled<T, E>(result: Result<T, E>): {\n    status: \"success\";\n    data: T;\n    error?: undefined;\n} | {\n    status: \"error\";\n    error: E;\n    data?: undefined;\n};",
       "./contracts": "module",

@@ -75,7 +75,7 @@ for (const key of ['core', 'ui']) {
   const root = resolve('packages', key);
   const pkg = json(join(root, 'package.json'));
   version(pkg.version);
-  const label = (key === 'ui' ? 'UI' : key) + ' ' + pkg.version + ' 후보';
+  const label = (key === 'ui' ? 'UI' : key) + ' ' + pkg.version;
   for (const file of ['CHANGELOG.md', 'docs/usage.md', 'docs/library.md']) {
     assert.ok(read(file).includes(label), file + ' must include ' + label);
   }

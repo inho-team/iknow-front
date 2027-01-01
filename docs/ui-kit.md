@@ -1,6 +1,6 @@
 # iKnow UI 키트
 
-`@inho-team/iknow-ui`는 React 19용 공통 컴포넌트와 CSS 디자인 토큰을 제공합니다. `apps/example`은 워크스페이스 의존성으로 사용합니다. 다른 앱에서는 [Nexus 인증](usage.md#기존-서비스에-설치하기)을 마친 뒤 `npm install --prefer-online @inho-team/iknow-ui@0.1.0`으로 설치합니다. 배포 전 후보를 시험하려면 저장소 루트에서 `pnpm --filter @inho-team/iknow-ui build`와 `pnpm --filter @inho-team/iknow-ui pack`을 순서대로 실행하고, 출력된 `.tgz`를 소비 프로젝트에 설치합니다.
+`@inho-team/iknow-ui`는 React 19용 공통 컴포넌트와 CSS 디자인 토큰을 제공합니다. `apps/example`은 워크스페이스 의존성으로 사용합니다. 다른 앱에서는 [공개 npm](usage.md#기존-서비스에-설치하기)에서 `npm install --save-exact @inho-team/iknow-ui@0.3.0`으로 설치합니다. `/charts`를 쓸 때만 `recharts@^3.11.3`과 React 버전에 맞는 `react-is`를 함께 설치합니다. 배포 전 후보를 시험하려면 저장소 루트에서 `pnpm --filter @inho-team/iknow-ui build`와 `pnpm --filter @inho-team/iknow-ui pack`을 순서대로 실행하고, 출력된 `.tgz`를 소비 프로젝트에 설치합니다.
 
 앱의 전역 스타일 진입점에서 CSS를 가져옵니다. Next.js App Router에서는 루트 레이아웃에 둡니다.
 
@@ -74,7 +74,7 @@ import { TextField } from '@inho-team/iknow-ui';
 | 비활성 | disabled 또는 aria-disabled와 실행 차단을 함께 사용합니다. |
 | 제외·로그아웃 | 대상을 밝히고 확인을 받은 뒤 요청합니다. 취소하면 변경하지 않습니다. |
 
-## UI 0.3.0 후보의 공통 컴포넌트
+## UI 0.3.0의 공통 컴포넌트
 
 `@inho-team/iknow-ui/styles.css` 다음에 `@inho-team/iknow-ui/components.css`를 한 번 가져옵니다. 간격과 색은 `--iknow-*` 토큰으로 설정합니다. 브라우저의 모달, 선택, 키보드 동작을 활용해 별도의 헤드리스 런타임 의존성 없이 구현했습니다.
 
@@ -94,7 +94,7 @@ import { Select } from '@inho-team/iknow-ui/select';
 <Stack gap={12}><Select label="상태" name="status"><option>대기</option></Select></Stack>
 ```
 
-## UI 0.3.0 후보의 셸과 대시보드
+## UI 0.3.0의 셸과 대시보드
 
 | 진입점 | 주요 API | 사용 방법 |
 | --- | --- | --- |
