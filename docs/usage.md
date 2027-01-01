@@ -8,24 +8,25 @@ Next.js 16과 React 19 기반의 예제 앱은 공통 `readReadiness` 함수로 
 
 ## 기존 서비스에 설치하기
 
-현재 소스는 core 0.5.0 후보, UI 0.3.0 후보입니다. [0.4.0 단계](upgrading/0.4.0.md)와 [0.5.0 단계](upgrading/0.5.0.md)의 변경을 순서대로 확인합니다. 아래 0.2.1은 설치 예시입니다. 먼저 읽기 저장소에서 존재 여부와 무결성을 확인하고 실제로 사용할 버전을 지정합니다.
-
-사내 레지스트리 주소는 운영 문서나 CI 시크릿에서 받습니다. 설치 환경에서는 조회용 주소를, 배포 환경에서는 발행용 주소를 `NPM_CONFIG_REGISTRY`에 설정합니다. 발행 전에 대상이 사내 레지스트리인지 확인합니다. 아래 명령은 소비 프로젝트에서 실행합니다.
+공개 npm에 core 0.5.0과 UI 0.3.0이 게시돼 있습니다. 로그인이나 별도 레지스트리 설정 없이 소비 프로젝트에서 필요한 패키지만 설치합니다.
 
 ```sh
-export NPM_CONFIG_REGISTRY='https://<registry-host>/repository/npm-group/'
-npm login --auth-type=legacy --registry="$NPM_CONFIG_REGISTRY"
-npm install --prefer-online @inho-team/iknow-front@0.2.1
+npm install --save-exact @inho-team/iknow-front@0.5.0
+npm install --save-exact @inho-team/iknow-ui@0.3.0
 ```
 
-기존 `0.2.1` 예시는 `readReadiness`를 사용합니다. `--prefer-online`은 설치 전에 Nexus에서 최신 패키지 목록을 확인하도록 합니다. 조회한 무결성 값은 배포 파일을 검증할 때 사용합니다.
+현재 소스는 core 0.6.0 후보이며 아직 게시되지 않았습니다. 이 문서와 [라이브러리 안내](library.md)에서 0.6.0부터 제공한다고 적은 기능은 게시 후에 사용할 수 있습니다. 이전 버전에서 올릴 때는 [0.4.0](upgrading/0.4.0.md), [0.5.0](upgrading/0.5.0.md), [0.6.0](upgrading/0.6.0.md) 안내를 순서대로 확인합니다.
+
+설치할 수 있는 버전과 무결성 값은 다음 명령으로 확인합니다. `0.0.0-stage`는 서비스에 설치하지 않습니다.
 
 ```sh
 npm view @inho-team/iknow-front versions dist-tags --json
-npm view @inho-team/iknow-front@0.2.1 version dist.integrity --json
+npm view @inho-team/iknow-front@0.5.0 version dist.integrity --json
 ```
 
-배포 전에 후보를 소비 프로젝트에서 확인하려면 저장소 루트에서 `pnpm --filter @inho-team/iknow-front build`를 실행하고 `pnpm --filter @inho-team/iknow-front pack`으로 패키지를 만듭니다. 별도 프로젝트에서 출력된 `.tgz`를 설치한 다음 기본 경로, `/browser`, `/headers`, `/contracts`, `/ids`를 불러옵니다. 레지스트리에 같은 버전이 이미 있으면 배포된 아티팩트와 후보를 대조하고, 내용이 다른 후보에는 새 버전을 지정합니다.
+패키지를 찾지 못하면 `npm config get @inho-team:registry`와 `npm config get registry`로 다른 레지스트리를 쓰고 있는지 확인합니다. 공개 npm 주소는 `https://registry.npmjs.org/`입니다.
+
+배포 전에 후보를 소비 프로젝트에서 확인하려면 저장소 루트에서 `pnpm --filter @inho-team/iknow-front build`를 실행하고 `pnpm --filter @inho-team/iknow-front pack`으로 패키지를 만듭니다. 별도 프로젝트에서 출력된 `.tgz`를 설치한 다음 기본 경로, `/browser`, `/headers`, `/contracts`, `/ids`를 불러옵니다. 공개 npm에 같은 버전이 이미 있으면 배포된 아티팩트와 후보를 대조하고, 내용이 다른 후보에는 새 버전을 지정합니다.
 
 ## 실행과 검증
 
@@ -108,4 +109,4 @@ Next.js의 파일 라우팅과 기능별 폴더로 화면을 구분합니다. �
 - 폐기 대상은 JSDoc에 @deprecated와 대체 API를 명시하고 CHANGELOG에 도입·제거 예정 버전을 기록합니다. 최소 한 minor 버전 동안 유지하고 그 다음 minor부터 제거합니다.
 - pnpm build 후 pnpm api:check로 공개 타입과 CSS 토큰을 비교합니다. 선언이 달라지면 보수적으로 검토합니다. 호환되지 않는 변경은 minor를 올리고 CHANGELOG와 docs/upgrading/해당버전.md에 동일한 줄을 넣습니다. 예를 들어 `BREAKING core 0.6.0 ./browser:readBffJson`은 형식 예시입니다. 검토 후 `pnpm api:check --write`로 contracts/package-api.json을 갱신하고 pnpm check를 실행합니다. CI는 PR 기준 파일과도 대조합니다. 최초 도입 시에는 기준 브랜치와 packages 소스가 동일해야 합니다.
 - package.json, CHANGELOG, 설치 문서와 [이전 안내](upgrading/0000-template.md)를 같은 PR에서 수정합니다. 변경이 없는 패키지는 버전을 유지합니다. 후보보다 낮은 버전으로 되돌리지 않습니다.
-- 출시는 수동입니다. 레지스트리에 대상 버전이 없는지 확인한 뒤 승인된 커밋에서 패키지와 무결성을 대조합니다. 패키지별 태그 형식은 core-vX.Y.Z와 ui-vX.Y.Z입니다. 발행 담당자는 버전, 커밋, 태그가 실제 배포본과 같은지 확인합니다. 배포 전에 [변경 기록](../CHANGELOG.md)과 [출시 점검표](release-checklist.md)를 확인합니다.
+- 출시는 수동입니다. 공개 npm에 대상 버전이 없는지 확인한 뒤 승인된 커밋에서 패키지와 무결성을 대조합니다. 패키지별 태그 형식은 core-vX.Y.Z와 ui-vX.Y.Z입니다. 발행 담당자는 버전, 커밋, 태그가 실제 배포본과 같은지 확인합니다. 배포 전에 [변경 기록](../CHANGELOG.md)과 [출시 점검표](release-checklist.md)를 확인합니다.

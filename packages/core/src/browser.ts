@@ -43,26 +43,47 @@ export type BffReadOptions = {
   /** Cancels the request, for example when a newer search replaces it. The abort reason is rethrown. */
   signal?: AbortSignal;
   timeoutMs?: number;
-  method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   json?: object;
+  /** Requests must stay under this path, which starts and ends with `/`. Defaults to `/api/v1/`. */
+  pathPrefix?: string;
 };
 
 const DEFAULT_TIMEOUT_MS = 5000;
+const DEFAULT_PATH_PREFIX = '/api/v1/';
+const BASE = 'https://bff.invalid';
+
+function resolveBffPath(path: string, prefix: string): string {
+  if (!/^\/(?:[\w.~-]+\/)+$/.test(prefix) || new URL(prefix, BASE).pathname !== prefix) {
+    throw new TypeError(
+      '[BFF_PATH] pathPrefix must start and end with / and contain only plain path segments, such as /api/. Check the option.'
+    );
+  }
+  if (!path.startsWith(prefix)) {
+    throw new TypeError(`[BFF_PATH] Expected a relative path starting with ${prefix}. Check the caller.`);
+  }
+  const url = new URL(path, BASE);
+  // URL keeps %2F and %5C, but a proxy or server may decode them into separators and then resolve dot segments.
+  const decoded = new URL(url.pathname.replace(/%2f|%5c/gi, '/'), BASE);
+  if ([url, decoded].some(({ origin, pathname }) => origin !== BASE || !pathname.startsWith(prefix))) {
+    throw new TypeError(`[BFF_PATH] The normalized path must stay under ${prefix}. Check the caller.`);
+  }
+  return url.pathname + url.search;
+}
 
 export async function readBffJson<T>(
   path: string,
   decode: (body: unknown) => T,
   request: typeof fetch = fetch,
-  { signal, method = 'GET', json, timeoutMs = DEFAULT_TIMEOUT_MS }: BffReadOptions = {}
+  {
+    signal,
+    method = 'GET',
+    json,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+    pathPrefix = DEFAULT_PATH_PREFIX
+  }: BffReadOptions = {}
 ): Promise<T> {
-  const base = 'https://bff.invalid';
-  if (!path.startsWith('/api/v1/')) {
-    throw new TypeError('[BFF_PATH] Expected a relative path starting with /api/v1/. Check the caller.');
-  }
-  const url = new URL(path, base);
-  if (url.origin !== base || !url.pathname.startsWith('/api/v1/')) {
-    throw new TypeError('[BFF_PATH] The normalized path must stay under /api/v1/. Check the caller.');
-  }
+  const target = resolveBffPath(path, pathPrefix);
 
   signal?.throwIfAborted();
   const timeout = AbortSignal.timeout(timeoutMs);
@@ -89,7 +110,7 @@ export async function readBffJson<T>(
 
   let response: Response;
   try {
-    response = await request(url.pathname + url.search, {
+    response = await request(target, {
       method,
       headers: {
         Accept: 'application/json, application/problem+json',

@@ -1,6 +1,6 @@
 {
   "name": "@inho-team/iknow-front",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Opt-in HTTP and security defaults for React and Next.js applications",
   "license": "UNLICENSED",
   "files": [

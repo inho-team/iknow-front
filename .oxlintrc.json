@@ -92,13 +92,13 @@
         "max-lines-per-function": [
           "error",
           {
-            "max": 73,
+            "max": 72,
             "skipBlankLines": true,
             "skipComments": true
           }
         ],
         "max-lines": ["error", 220],
-        "complexity": ["error", 23]
+        "complexity": ["error", 21]
       }
     },
     {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { BffError, readBffJson } from '../packages/core/dist/browser.js';
+import { BffError, readBffJson, readBffResult } from '../packages/core/dist/browser.js';
 import { standardWebHeaders } from '../packages/core/dist/headers.js';
 
 test('sends same-origin BFF requests and lets the app decode its own payload', async () => {
@@ -20,6 +20,92 @@ test('rejects paths outside the BFF before making a request', async () => {
       { name: 'TypeError', message: /BFF_PATH/ }
     );
   }
+});
+
+test('accepts a service path prefix and still rejects paths that leave it', async () => {
+  const options = { pathPrefix: '/api/' };
+  const sent = [];
+  const request = async (path) => {
+    sent.push(path);
+    return Response.json({ ok: true });
+  };
+  const allowed = ['/api/items?q=a%2Fb&next=../x', '/api/items/a%2Fb', '/api/items/50%', '/api/v1/../items'];
+  for (const path of allowed) await readBffJson(path, (x) => x, request, options);
+  assert.deepEqual(sent, [...allowed.slice(0, 3), '/api/items']);
+
+  const rejected = [
+    'https://example.com/api/items',
+    '//example.com/api/items',
+    '/\\example.com/api/items',
+    'api/items',
+    '/api',
+    '/api-other/items',
+    '/other/items',
+    '/%61pi/items',
+    '/api/../admin',
+    '/api/..\\admin',
+    '/api/.\t./admin',
+    '/api/..//example.com/items',
+    '/api/%2e%2e/admin',
+    '/api/.%2E/admin',
+    '/api/..%2fadmin',
+    '/api/%2e%2e%2Fadmin',
+    '/api/items/..%5c..%5Cadmin',
+    '/api/50%/..%2f..%2fadmin'
+  ];
+  for (const path of rejected) {
+    await assert.rejects(
+      readBffJson(path, (x) => x, assert.fail, options),
+      { name: 'TypeError', message: /BFF_PATH/ },
+      path
+    );
+  }
+  await assert.rejects(
+    readBffJson('/api/items', (x) => x, assert.fail),
+    /starting with \/api\/v1\//
+  );
+  await assert.rejects(
+    readBffResult('/api/../admin', (x) => x, assert.fail, options),
+    /BFF_PATH/
+  );
+});
+
+test('rejects path prefixes that cannot bound a same-origin path', async () => {
+  const prefixes = [
+    '',
+    '/',
+    'api/',
+    '/api',
+    '//example.com/',
+    '/api//',
+    'https://example.com/',
+    '/api/../',
+    '/api/./',
+    '/%61pi/',
+    '/api/%2e%2e/',
+    '/api\\v1/',
+    '/api/?q=/',
+    '/api/#/',
+    '/api/\n'
+  ];
+  for (const pathPrefix of prefixes) {
+    await assert.rejects(
+      readBffJson(pathPrefix + 'items', (x) => x, assert.fail, { pathPrefix }),
+      { name: 'TypeError', message: /BFF_PATH\] pathPrefix/ },
+      JSON.stringify(pathPrefix)
+    );
+  }
+});
+
+test('sends a PATCH request with a JSON body', async () => {
+  const request = async (_path, { method, body, headers }) => {
+    assert.equal(method, 'PATCH');
+    assert.equal(body, '{"title":"new"}');
+    assert.equal(headers['Content-Type'], 'application/json');
+    return new Response(null, { status: 204 });
+  };
+  const options = { method: 'PATCH', json: { title: 'new' } };
+  assert.equal(await readBffJson('/api/v1/items/1', (x) => x, request, options), null);
 });
 
 test('returns a fresh header list for each consuming service', () => {
