@@ -117,6 +117,40 @@ test('button variables default to the previous look and apply per size and state
   await page.mouse.up();
 });
 
+test('block padding keeps each size default until an ancestor sets it', async ({ page }) => {
+  await open(page);
+  const read = async () => {
+    const values = [];
+    for (const size of ['sm', 'md', 'lg', 'xl', 'icon'])
+      values.push((await style(button(page, size), 'padding-top', 'padding-bottom')).join(' '));
+    return values;
+  };
+  expect(await read()).toEqual(['2px 2px', '4px 4px', '8px 8px', '8px 8px', '0px 0px']);
+  expect(await style(button(page, '창 열기'), 'padding-top')).toEqual(['8px']);
+  await page.addStyleTag({ content: 'main{--iknow-button-padding-block:5px}' });
+  expect(await read()).toEqual(Array(5).fill('5px 5px'));
+  expect(await style(button(page, '창 열기'), 'padding-top')).toEqual(['5px']);
+});
+
+test('press scale skips link and bare buttons, and ink fades with the face', async ({ page }) => {
+  await open(page, ':root{--iknow-button-press-scale:0.96}');
+  for (const [name, scale] of [
+    ['weak md', '0.96'],
+    ['link md', 'none'],
+    ['weak 아이콘', 'none']
+  ]) {
+    const target = button(page, name);
+    await target.hover();
+    await page.mouse.down();
+    await expect.poll(() => style(target, 'scale'), name).toEqual([scale]);
+    await page.mouse.up();
+  }
+  const motion = () => style(button(page, 'md'), 'transition-property', 'transition-duration');
+  expect(await motion()).toEqual(['background-color, color, scale', '0s']);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  expect(await motion()).toEqual(['background-color, color, scale', '0.15s']);
+});
+
 test('bare icon buttons never draw a face and keep icon contrast', async ({ page }) => {
   await open(page, `.iknow-ui-button[data-variant='primary']{--iknow-button-background:red;--iknow-button-ink:white}`);
   const face = ['background-color', 'border-top-color'];
@@ -202,6 +236,12 @@ test('confirmations accept button looks and a simple layout', async ({ page }) =
   for (const name of ['취소', '삭제하기']) boxes.push(await button(dialog, name).boundingBox());
   expect(boxes[0].width).toBeCloseTo(boxes[1].width, 0);
   expect(boxes[0].y).toBeCloseTo(boxes[1].y, 0);
+  // Short labels still share a row at 320px when the app keeps wider margins around the dialog.
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.addStyleTag({ content: 'dialog{--iknow-dialog-width:17rem}' });
+  const [cancel, remove] = [await button(dialog, '취소').boundingBox(), await button(dialog, '삭제하기').boundingBox()];
+  expect(cancel.y).toBeCloseTo(remove.y, 0);
+  expect(cancel.width).toBeCloseTo(remove.width, 0);
   expect(await style(dialog.locator('footer'), 'border-top-width')).toEqual(['0px']);
   expect(await style(dialog.locator('header'), 'border-bottom-width')).toEqual(['0px']);
   for (const colorScheme of ['light', 'dark']) {

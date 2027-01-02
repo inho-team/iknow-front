@@ -178,7 +178,7 @@
   color: var(--iknow-muted);
 }
 .iknow-dialog:where([data-simple]) > :where(footer) > :where(button) {
-  flex: 1 1 7rem;
+  flex: 1 1 6rem;
 }
 @media (width < 48rem) {
   .iknow-drawer:where([data-layout='panel']) {
