@@ -8,14 +8,14 @@ Next.js 16과 React 19 기반의 예제 앱은 공통 `readReadiness` 함수로 
 
 ## 기존 서비스에 설치하기
 
-공개 npm에 core 0.6.0과 UI 0.3.0이 게시돼 있습니다. 로그인이나 별도 레지스트리 설정 없이 소비 프로젝트에서 필요한 패키지만 설치합니다.
+공개 npm에 core 0.6.0과 UI 0.5.0이 게시돼 있습니다. 로그인이나 별도 레지스트리 설정 없이 소비 프로젝트에서 필요한 패키지만 설치합니다.
 
 ```sh
 npm install --save-exact @inho-team/iknow-front@0.6.0
-npm install --save-exact @inho-team/iknow-ui@0.3.0
+npm install --save-exact @inho-team/iknow-ui@0.5.0
 ```
 
-core 0.7.0과 UI 0.5.0은 아직 게시되지 않은 후보이며 UI 0.5.0은 UI 0.4.0의 변경을 포함합니다. 이 문서와 [라이브러리 안내](library.md)에서 core 0.7.0이나 UI 0.4.0, 0.5.0부터 제공한다고 적은 기능은 게시 후에 사용할 수 있습니다. 이전 버전에서 올릴 때는 [0.4.0](upgrading/0.4.0.md), [0.5.0](upgrading/0.5.0.md), [0.6.0](upgrading/0.6.0.md), [0.7.0](upgrading/0.7.0.md) 안내를 순서대로 확인합니다.
+UI 0.5.0에는 따로 게시하지 않은 UI 0.4.0 후보의 변경도 포함됩니다. core 0.7.0은 아직 게시되지 않은 후보입니다. 이전 버전에서 올릴 때는 [0.4.0](upgrading/0.4.0.md), [0.5.0](upgrading/0.5.0.md), [0.6.0](upgrading/0.6.0.md), [0.7.0](upgrading/0.7.0.md) 안내를 순서대로 확인합니다.
 
 설치할 수 있는 버전과 무결성 값은 다음 명령으로 확인합니다. `0.0.0-stage`는 서비스에 설치하지 않습니다.
 
