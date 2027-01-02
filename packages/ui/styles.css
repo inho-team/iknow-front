@@ -232,10 +232,10 @@ a.iknow-ui-button[data-variant]:not([aria-disabled='true']):hover {
   box-sizing: border-box;
   inline-size: 100%;
   min-inline-size: 0;
-  min-block-size: var(--iknow-control-height);
-  padding: var(--iknow-space-8) var(--iknow-space-12);
+  min-block-size: var(--iknow-input-height, var(--iknow-control-height));
+  padding: var(--iknow-space-8) var(--iknow-input-padding, var(--iknow-space-12));
   border: 1px solid var(--iknow-control-border);
-  border-radius: var(--iknow-control-radius);
+  border-radius: var(--iknow-input-radius, var(--iknow-control-radius));
   background: var(--iknow-surface);
   color: var(--iknow-ink);
   font: inherit;
