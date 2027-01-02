@@ -143,12 +143,12 @@
 
 .iknow-ui-button {
   transition: background-color var(--iknow-duration-fast) var(--iknow-ease-standard);
-  transition-property: background-color, scale;
+  transition-property: background-color, color, scale;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-block-size: var(--iknow-button-height, var(--iknow-control-height));
-  padding: var(--iknow-space-8) var(--iknow-button-padding, var(--iknow-space-16));
+  padding: var(--iknow-button-padding-block, var(--iknow-space-8)) var(--iknow-button-padding, var(--iknow-space-16));
   border: 1px solid var(--iknow-button-border, transparent);
   border-radius: var(--iknow-button-radius, var(--iknow-control-radius));
   background: var(--iknow-button-background, var(--iknow-action));
@@ -173,8 +173,12 @@
     --iknow-button-ink-pressed,
     var(--iknow-button-ink-hover, var(--iknow-button-ink, var(--iknow-action-ink)))
   );
-  scale: var(--iknow-button-press-scale, none);
   transition-duration: var(--iknow-duration-press);
+}
+.iknow-ui-button:where(:enabled, a[data-variant]):where(
+    :not([aria-disabled='true'], [data-variant='link'], [data-bare]):active
+  ) {
+  scale: var(--iknow-button-press-scale, none);
 }
 
 .iknow-ui-button:is(:disabled, [aria-disabled='true']:where(:not([data-loading]))) {
@@ -369,7 +373,7 @@
   --button-size-font: var(--iknow-button-font-size-sm);
   --iknow-button-height: 2rem;
   --iknow-button-font-size: var(--iknow-small-size);
-  padding-block: 0.125rem;
+  padding-block: var(--iknow-button-padding-block, 0.125rem);
 }
 .iknow-ui-button:where([data-size='sm']:not([data-variant='link'])) {
   --iknow-button-padding: var(--iknow-space-12);
@@ -378,7 +382,7 @@
   --button-size-radius: var(--iknow-button-radius-md);
   --button-size-font: var(--iknow-button-font-size-md);
   --iknow-button-height: 2.5rem;
-  padding-block: var(--iknow-space-4);
+  padding-block: var(--iknow-button-padding-block, var(--iknow-space-4));
 }
 .iknow-ui-button:where([data-size='lg']) {
   --button-size-radius: var(--iknow-button-radius-lg);
@@ -398,7 +402,7 @@
   --iknow-button-padding: 0;
   flex: none;
   inline-size: var(--iknow-button-height, var(--iknow-control-height));
-  padding-block: 0;
+  padding-block: var(--iknow-button-padding-block, 0);
 }
 @media (width < 48rem) {
   .iknow-ui-button:where([data-size='sm'], [data-size='md']) {

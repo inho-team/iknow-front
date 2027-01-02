@@ -170,7 +170,8 @@ UI 0.6.0 후보에서 추가한 옵션입니다. 아직 게시하지 않았습�
 | Button 크기 | `--iknow-button-font-size-sm`, `-md`, `-lg`, `-xl` | `--iknow-button-font-size`, sm은 14px |
 | Button 글자색 | `--iknow-button-ink-hover`, `--iknow-button-ink-pressed` | 평소 글자색. 누름은 hover 값을 따릅니다. |
 | Button 글자색 | `--iknow-button-ink-disabled` | `--iknow-neutral` |
-| Button 동작 | `--iknow-button-press-scale` | `none`. 0.96처럼 지정하면 누를 때 줄어듭니다. |
+| Button 동작 | `--iknow-button-press-scale` | `none`. 0.96처럼 지정하면 누를 때 줄어듭니다. `link`와 `bare` 버튼에는 적용하지 않습니다. |
+| Button 여백 | `--iknow-button-padding-block` | 크기별 위아래 여백. 상위 요소에 지정하면 모든 크기에 적용됩니다. |
 | Button 초점 | `--iknow-button-focus-offset` | 3px |
 | `bare` 버튼 | `--iknow-button-bare-ink`, `--iknow-button-bare-ink-hover` | `variant`별 색 |
 | Dialog, Drawer, ConfirmDialog | `--iknow-dialog-backdrop` | 본문색 44% |
