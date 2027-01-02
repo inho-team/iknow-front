@@ -124,7 +124,7 @@ import { TextField } from '@inho-team/iknow-ui';
 | Dialog, Drawer | `layout="panel"`, `footer` | 머리와 `footer`를 고정하고 본문을 스크롤합니다. 열면 제목으로 포커스를 옮깁니다. 닫기 버튼은 아이콘이며 이름은 `closeLabel`입니다. |
 | Dialog, Drawer, ConfirmDialog | `closeDisabled`, `closeOnBackdrop` | 처리 중에는 `closeDisabled`로 Esc, 닫기, 배경 누르기를 막습니다. 배경을 눌러 닫기는 기본으로 꺼져 있으며 입력이 있는 창에서는 켜지 않습니다. |
 | Dialog, Drawer, ConfirmDialog | `restoreFocus`, `className` | 닫은 뒤 포커스를 받을 요소를 반환합니다. 생략하거나 값이 없으면 연 컨트롤로 돌아갑니다. |
-| ConfirmDialog | `title`, `description`, `cancelLabel`, `closeOnConfirm` | `title`을 지정하면 `target`을 생략할 수 있습니다. 취소 버튼은 `layout="panel"`에서 표시합니다. critical이면 취소에, 아니면 실행 버튼에 첫 포커스를 둡니다. 요청이 끝난 뒤 닫으려면 `closeOnConfirm={false}`를 지정합니다. |
+| ConfirmDialog | `title`, `description`, `cancelLabel`, `closeOnConfirm` | `title`을 지정하면 `target`을 생략할 수 있습니다. 취소 버튼은 `layout="panel"`에서 표시합니다. critical이면 취소에, 아니면 실행 버튼에 첫 포커스를 둡니다. 요청이 끝난 뒤 닫으려면 `closeOnConfirm={false}`를 지정합니다. 이때 실행 버튼은 다시 눌릴 수 있으므로 `onConfirm`에서 중복 요청을 막습니다. 버튼에 처리 중 표시가 필요하면 Dialog의 `footer`에 `loading`을 지정한 Button을 넣습니다. |
 | Tabs | `variant="line"`, `className` | 탭 줄에 밑줄을 두고 넘치면 줄을 바꿉니다. 탭의 `label`에 건수 같은 React 노드를 쓸 수 있습니다. |
 | Toast | `variant="inverse"`, `placement="bottom"` | 본문색을 배경으로 쓰고 화면 아래에 고정합니다. |
 | Toast | `closeButton`, `pauseWhenHidden` | `closeButton={false}`면 동작이 있는 알림에만 닫기를 표시합니다. `pauseWhenHidden`은 탭이 가려진 동안 시간을 멈춥니다. |
