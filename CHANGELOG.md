@@ -2,10 +2,16 @@
 
 ## 미출시
 
-core 0.7.0 후보와 UI 0.5.0 후보입니다. UI 0.4.0 후보는 게시하지 않고 0.5.0에 포함합니다. 변경 내용과 확인 방법은 [core 0.7.0 안내](docs/upgrading/0.7.0.md), [UI 0.4.0 안내](docs/upgrading/0.4.0.md#ui-030에서-040-후보로)와 [UI 0.5.0 안내](docs/upgrading/0.5.0.md#ui-040-후보에서-050-후보로)에 있습니다.
+core 0.7.0 후보입니다. 변경 내용과 확인 방법은 [core 0.7.0 안내](docs/upgrading/0.7.0.md)에 있습니다.
 
 ### 추가
 - core에 `fetch`를 주입받는 API 클라이언트용 전송 함수 `createBffFetch`와 오류 응답을 해석하는 `readBffError`를 추가했습니다.
+
+## UI 0.5.0 (2027-01-02)
+
+[ui-v0.5.0](https://github.com/inho-team/iknow-front/tree/ui-v0.5.0)에서 만든 패키지를 npm에 게시하고 내려받은 파일의 SHA-512를 대조했습니다. 따로 게시하지 않은 [UI 0.4.0 후보의 변경](docs/upgrading/0.4.0.md#ui-030에서-040-후보로)도 포함했습니다. 0.3.0에서 바로 올리려면 [UI 0.5.0 안내](docs/upgrading/0.5.0.md#ui-030에서-050으로)를 확인합니다.
+
+### 추가
 - UI의 Button에 `variant`, `size`, `block`, `loading`, `loadingLabel`, `asChild`와 `ref` 타입을 추가했습니다.
 - UI에 점이 없는 상태 표시 `Badge`를 추가했습니다.
 - Banner에 `critical`과 제목·아이콘·동작을, EmptyState와 ErrorState에 `variant`, `titleAs`를, ErrorState에 `title`, `action`, `retryLabel`을 추가했습니다.

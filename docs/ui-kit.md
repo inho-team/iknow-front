@@ -1,6 +1,6 @@
 # iKnow UI 키트
 
-`@inho-team/iknow-ui`는 React 19용 공통 컴포넌트와 CSS 디자인 토큰을 제공합니다. `apps/example`은 워크스페이스 의존성으로 사용합니다. 다른 앱에서는 [공개 npm](usage.md#기존-서비스에-설치하기)에서 `npm install --save-exact @inho-team/iknow-ui@0.3.0`으로 설치합니다. `/charts`를 쓸 때만 `recharts@^3.11.3`과 React 버전에 맞는 `react-is`를 함께 설치합니다. 배포 전 후보를 시험하려면 저장소 루트에서 `pnpm --filter @inho-team/iknow-ui build`와 `pnpm --filter @inho-team/iknow-ui pack`을 순서대로 실행하고, 출력된 `.tgz`를 소비 프로젝트에 설치합니다.
+`@inho-team/iknow-ui`는 React 19용 공통 컴포넌트와 CSS 디자인 토큰을 제공합니다. `apps/example`은 워크스페이스 의존성으로 사용합니다. 다른 앱에서는 [공개 npm](usage.md#기존-서비스에-설치하기)에서 `npm install --save-exact @inho-team/iknow-ui@0.5.0`으로 설치합니다. `/charts`를 쓸 때만 `recharts@^3.11.3`과 React 버전에 맞는 `react-is`를 함께 설치합니다. 배포 전 후보를 시험하려면 저장소 루트에서 `pnpm --filter @inho-team/iknow-ui build`와 `pnpm --filter @inho-team/iknow-ui pack`을 순서대로 실행하고, 출력된 `.tgz`를 소비 프로젝트에 설치합니다.
 
 앱의 전역 스타일 진입점에서 CSS를 가져옵니다. Next.js App Router에서는 루트 레이아웃에 둡니다.
 
@@ -76,7 +76,7 @@ import { TextField } from '@inho-team/iknow-ui';
 
 ## UI 0.4.0의 버튼과 상태 표시
 
-아직 게시되지 않은 UI 0.4.0 후보의 옵션입니다. 모두 선택 사항이며 쓰지 않으면 0.3.0과 마크업과 모양이 같습니다. `styles.css`만 가져오면 됩니다.
+UI 0.4.0 후보에서 추가해 0.5.0에 함께 게시한 옵션입니다. 모두 선택 사항이며 쓰지 않으면 0.3.0과 마크업과 모양이 같습니다. `styles.css`만 가져오면 됩니다.
 
 | 컴포넌트 | 옵션 | 사용 방법 |
 | --- | --- | --- |
@@ -115,7 +115,7 @@ import { TextField } from '@inho-team/iknow-ui';
 
 ## UI 0.5.0의 입력, 대화상자, 탭과 알림
 
-아직 게시되지 않은 UI 0.5.0 후보의 옵션입니다. 모두 선택 사항이며 쓰지 않으면 0.3.0과 마크업과 모양이 같습니다. `styles.css` 다음에 `components.css`를 가져옵니다.
+UI 0.5.0에서 추가한 옵션입니다. 모두 선택 사항이며 쓰지 않으면 0.3.0과 마크업과 모양이 같습니다. `styles.css` 다음에 `components.css`를 가져옵니다.
 
 | 컴포넌트 | 옵션 | 사용 방법 |
 | --- | --- | --- |
