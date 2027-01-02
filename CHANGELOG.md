@@ -2,28 +2,49 @@
 
 ## 미출시
 
-core 0.7.0 후보와 UI 0.4.0 후보입니다. 변경 내용과 확인 방법은 [core 0.6.0 안내](docs/upgrading/0.6.0.md), [core 0.7.0 안내](docs/upgrading/0.7.0.md)와 [UI 0.4.0 안내](docs/upgrading/0.4.0.md#ui-030에서-040-후보로)에 있습니다.
+core 0.7.0 후보와 UI 0.5.0 후보입니다. UI 0.4.0 후보는 게시하지 않고 0.5.0에 포함합니다. 변경 내용과 확인 방법은 [core 0.7.0 안내](docs/upgrading/0.7.0.md), [UI 0.4.0 안내](docs/upgrading/0.4.0.md#ui-030에서-040-후보로)와 [UI 0.5.0 안내](docs/upgrading/0.5.0.md#ui-040-후보에서-050-후보로)에 있습니다.
 
 ### 추가
-- core의 readBffJson과 readBffResult에 허용 경로를 지정하는 `pathPrefix` 옵션과 PATCH 메서드를 추가했습니다. 기본 접두사는 `/api/v1/`로 유지합니다.
 - core에 `fetch`를 주입받는 API 클라이언트용 전송 함수 `createBffFetch`와 오류 응답을 해석하는 `readBffError`를 추가했습니다.
 - UI의 Button에 `variant`, `size`, `block`, `loading`, `loadingLabel`, `asChild`와 `ref` 타입을 추가했습니다.
 - UI에 점이 없는 상태 표시 `Badge`를 추가했습니다.
 - Banner에 `critical`과 제목·아이콘·동작을, EmptyState와 ErrorState에 `variant`, `titleAs`를, ErrorState에 `title`, `action`, `retryLabel`을 추가했습니다.
 - 색 토큰 `--iknow-action-bg`, `--iknow-warning`, `--iknow-warning-bg`를 두 테마에 추가했습니다.
+- UI의 Dialog, Drawer, ConfirmDialog에 머리와 아래 동작을 고정하는 `layout="panel"`과 닫기·초점 옵션을 추가했습니다.
+- Select에 도움말과 오류를 연결하는 `layout="field"`를, Tabs에 `variant="line"`을, Toast에 `variant="inverse"`, `placement`, 동작 버튼을 추가했습니다.
+- TextField의 `id`를 생략할 수 있고 레이블과 안내에 React 노드를 쓸 수 있습니다.
+
+아래 줄은 선언이 달라진 항목을 알리는 API 검사용 표기입니다. 선택 항목만 늘어나 기존 호출은 고치지 않아도 됩니다.
+
+- BREAKING ui 0.4.0 .:Banner
+- BREAKING ui 0.4.0 .:Button
+- BREAKING ui 0.4.0 .:EmptyState
+- BREAKING ui 0.4.0 .:ErrorState
+- BREAKING ui 0.5.0 .:TextField
+- BREAKING ui 0.5.0 .:TextFieldProps
+- BREAKING ui 0.5.0 ./dialog:ConfirmDialog
+- BREAKING ui 0.5.0 ./dialog:DialogProps
+- BREAKING ui 0.5.0 ./select:Select
+- BREAKING ui 0.5.0 ./tabs:Tab
+- BREAKING ui 0.5.0 ./tabs:Tabs
+- BREAKING ui 0.5.0 ./toast:Notice
+- BREAKING ui 0.5.0 ./toast:Toast
+
+## core 0.6.0 (2027-01-02)
+
+[core-v0.6.0](https://github.com/inho-team/iknow-front/tree/core-v0.6.0)에서 만든 패키지를 npm에 게시하고 내려받은 파일의 SHA-512를 대조했습니다. 변경 내용과 확인 방법은 [0.6.0 안내](docs/upgrading/0.6.0.md)에 있습니다.
+
+### 추가
+- core의 readBffJson과 readBffResult에 허용 경로를 지정하는 `pathPrefix` 옵션과 PATCH 메서드를 추가했습니다. 기본 접두사는 `/api/v1/`로 유지합니다.
 
 ### 변경
 - `%2F`나 `%5C`를 구분자로 해석하면 허용 접두사를 벗어나는 경로를 요청 전에 거절합니다.
 - 설치 문서를 공개 npm의 게시 버전 기준으로 고쳤습니다.
 
-아래 줄은 선언이 달라진 항목을 알리는 API 검사용 표기입니다. 선택 항목만 늘어나 기존 호출은 고치지 않아도 됩니다.
+아래 두 줄은 선언이 달라진 항목을 알리는 API 검사용 표기입니다. 선택 항목만 늘어나 기존 호출은 고치지 않아도 됩니다.
 
 - BREAKING core 0.6.0 ./browser:BffReadOptions
 - BREAKING core 0.6.0 ./browser:readBffJson
-- BREAKING ui 0.4.0 .:Banner
-- BREAKING ui 0.4.0 .:Button
-- BREAKING ui 0.4.0 .:EmptyState
-- BREAKING ui 0.4.0 .:ErrorState
 
 ## core 0.5.0, UI 0.3.0 (2026-12-31)
 

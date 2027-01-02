@@ -73,7 +73,7 @@
   },
   "ui": {
     "name": "@inho-team/iknow-ui",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "exports": {
       ".": "module",
       "./admin-shell": "module",
@@ -108,6 +108,8 @@
       "./charts:buildChartTable": "export declare function buildChartTable(labels: string[], series: Series[]): {\n    label: string;\n    values: number[];\n}[];",
       "./charts:toDonutData": "export declare function toDonutData(points: Point[]): {\n    percent: number;\n    fill: string;\n    label: string;\n    value: number;\n}[];",
       "./components.css": "css",
+      "./components.css:--iknow-button-background-hover": "token",
+      "./components.css:--iknow-button-ink": "token",
       "./dashboard": "module",
       "./dashboard:DateRangePreset": "export declare function DateRangePreset({ value, hiddenParams, onChange }: {\n    value: RangeValue;\n    hiddenParams?: Record<string, string>;\n    onChange?: (next: RangeValue) => void;\n}): import(\"react\").JSX.Element;",
       "./dashboard:DeltaBadge": "export declare function DeltaBadge({ ratio, goodWhen, compareNote }: {\n    ratio: number;\n    goodWhen?: 'up' | 'down' | 'none';\n    compareNote?: string;\n}): import(\"react\").JSX.Element;",
@@ -122,9 +124,10 @@
       "./dashboard:resolveDateRangeBounds": "export declare function resolveDateRangeBounds(v: RangeValue, now: Date, timeZone?: string): {\n    from: string | undefined;\n    to: string | undefined;\n};",
       "./dashboard:validDate": "export declare function validDate(day: string): boolean;",
       "./dialog": "module",
-      "./dialog:ConfirmDialog": "export declare function ConfirmDialog({ target, action, onConfirm, critical, ...props }: Omit<DialogProps, 'title' | 'children'> & {\n    target: string;\n    action: string;\n    onConfirm: () => void;\n    critical?: boolean;\n}): import(\"react\").JSX.Element;",
+      "./dialog:ConfirmDialog": "export declare function ConfirmDialog({ target, action, onConfirm, critical, title, description, cancelLabel, closeOnConfirm, ...props }: ConfirmDialogProps): import(\"react\").JSX.Element;",
+      "./dialog:ConfirmDialogProps": "export type ConfirmDialogProps = Omit<DialogProps, 'title' | 'children' | 'footer' | 'closeLabel'> & {\n    action: string;\n    onConfirm: () => void;\n    critical?: boolean;\n    description?: ReactNode;\n    cancelLabel?: string;\n    closeOnConfirm?: boolean;\n} & ({\n    target: string;\n    title?: string;\n} | {\n    target?: undefined;\n    title: string;\n});",
       "./dialog:Dialog": "export declare function Dialog(props: DialogProps): import(\"react\").JSX.Element;",
-      "./dialog:DialogProps": "export interface DialogProps {\n    open: boolean;\n    onClose: () => void;\n    title: string;\n    children: ReactNode;\n}",
+      "./dialog:DialogProps": "export interface DialogProps {\n    open: boolean;\n    onClose: () => void;\n    title: string;\n    children: ReactNode;\n    layout?: 'panel';\n    footer?: ReactNode;\n    closeLabel?: string;\n    closeDisabled?: boolean;\n    closeOnBackdrop?: boolean;\n    restoreFocus?: () => HTMLElement | null | undefined;\n    className?: string;\n}",
       "./dialog:Drawer": "export declare function Drawer(props: DialogProps): import(\"react\").JSX.Element;",
       "./layout": "module",
       "./layout:Container": "export declare function Container({ children, width }: {\n    children: ReactNode;\n    width?: 'page' | 'panel';\n}): import(\"react\").JSX.Element;",
@@ -139,7 +142,8 @@
       "./range:resolveDateRangeBounds": "export declare function resolveDateRangeBounds(v: RangeValue, now: Date, timeZone?: string): {\n    from: string | undefined;\n    to: string | undefined;\n};",
       "./range:validDate": "export declare function validDate(day: string): boolean;",
       "./select": "module",
-      "./select:Select": "export declare function Select({ label, id, ...props }: ComponentPropsWithoutRef<'select'> & {\n    label: string;\n}): import(\"react\").JSX.Element;",
+      "./select:Select": "export declare function Select({ label, id, layout, hint, error, ...props }: SelectProps): import(\"react\").JSX.Element;",
+      "./select:SelectProps": "export type SelectProps = ComponentPropsWithRef<'select'> & {\n    label: ReactNode;\n} & ({\n    layout?: undefined;\n    hint?: undefined;\n    error?: undefined;\n} | {\n    layout: 'field';\n    hint?: ReactNode;\n    error?: ReactNode;\n});",
       "./skeleton": "module",
       "./skeleton:Skeleton": "export declare function Skeleton({ label }: {\n    label?: string;\n}): import(\"react\").JSX.Element;",
       "./styles.css": "css",
@@ -260,11 +264,12 @@
       "./table:DataTable": "export declare function DataTable<T>(props: TableProps<T>): import(\"react\").JSX.Element;",
       "./table:TableProps": "export type TableProps<T> = {\n    caption: string;\n    rows: readonly T[];\n    columns: readonly Column<T>[];\n    rowKey: (row: T) => string;\n    filters?: ReactNode;\n    actions?: (row: T) => ReactNode;\n    sort?: Sort;\n    onSort?: (sort: Sort) => void;\n    loading?: boolean;\n    error?: string;\n    onRetry?: () => void;\n    nextCursor?: string;\n    onMore?: (cursor: string) => void;\n};\ntype Sort = {\n    column: string;\n    direction: 'ascending' | 'descending';\n};",
       "./tabs": "module",
-      "./tabs:Tab": "export type Tab = {\n    id: string;\n    label: string;\n    panel: ReactNode;\n};",
-      "./tabs:Tabs": "export declare function Tabs({ items, value, onChange, label }: {\n    items: readonly Tab[];\n    value: string;\n    onChange: (id: string) => void;\n    label: string;\n}): import(\"react\").JSX.Element;",
+      "./tabs:Tab": "export type Tab = {\n    id: string;\n    label: ReactNode;\n    panel: ReactNode;\n};",
+      "./tabs:Tabs": "export declare function Tabs({ items, value, onChange, label, variant, className }: {\n    items: readonly Tab[];\n    value: string;\n    onChange: (id: string) => void;\n    label: string;\n    variant?: 'line';\n    className?: string;\n}): import(\"react\").JSX.Element;",
       "./toast": "module",
-      "./toast:Notice": "export type Notice = {\n    id: string;\n    message: string;\n    tone: 'info' | 'success' | 'error';\n};",
-      "./toast:Toast": "export declare function Toast({ items, onDismiss, duration }: {\n    items: readonly Notice[];\n    onDismiss: (id: string) => void;\n    duration?: number;\n}): import(\"react\").JSX.Element;",
+      "./toast:Notice": "export type Notice = {\n    id: string;\n    message: string;\n    tone: 'info' | 'success' | 'error';\n    icon?: ReactNode;\n    action?: {\n        label: string;\n        onClick: () => void;\n    };\n};",
+      "./toast:Toast": "export declare function Toast({ items, placement, ...props }: ToastProps): import(\"react\").JSX.Element;",
+      "./toast:ToastProps": "export type ToastProps = {\n    items: readonly Notice[];\n    onDismiss: (id: string) => void;\n    duration?: number;\n    variant?: 'inverse';\n    placement?: 'bottom';\n    closeButton?: boolean;\n    pauseWhenHidden?: boolean;\n};",
       ".:Badge": "export declare function Badge({ className, tone, ...props }: ComponentPropsWithoutRef<'span'> & {\n    tone?: BadgeTone;\n}): import(\"react\").JSX.Element;",
       ".:BadgeTone": "export type BadgeTone = StatusTone | 'info' | 'warning';",
       ".:Banner": "export declare function Banner({ tone, title, icon, action, children }: {\n    tone?: 'info' | 'warning' | 'critical';\n    title?: ReactNode;\n    icon?: ReactNode;\n    action?: ReactNode;\n    children?: ReactNode;\n}): import(\"react\").JSX.Element;",
@@ -280,7 +285,7 @@
       ".:StatusIndicator": "export declare function StatusIndicator({ className, tone, ...props }: StatusIndicatorProps): import(\"react\").JSX.Element;\ntype StatusIndicatorProps = ComponentPropsWithoutRef<'span'> & {\n    tone?: StatusTone;\n};",
       ".:StatusTone": "export type StatusTone = 'neutral' | 'positive' | 'critical';",
       ".:TextField": "export declare function TextField({ id, label, hint, error, type, className, 'aria-describedby': description, 'aria-invalid': invalid, ...inputProps }: TextFieldProps): import(\"react\").JSX.Element;",
-      ".:TextFieldProps": "type-only\nexport type TextFieldProps = Omit<ComponentPropsWithRef<'input'>, 'children' | 'type'> & {\n    id: string;\n    label: string;\n    hint?: string;\n    error?: string;\n    type?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url';\n};"
+      ".:TextFieldProps": "type-only\nexport type TextFieldProps = Omit<ComponentPropsWithRef<'input'>, 'children' | 'type'> & {\n    id?: string;\n    label: ReactNode;\n    hint?: ReactNode;\n    error?: ReactNode;\n    type?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url';\n};"
     }
   }
 }

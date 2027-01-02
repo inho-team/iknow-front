@@ -89,4 +89,4 @@ enforce(
   { clients: app.length, lines: app.reduce((sum, item) => sum + item.lines, 0), modules: dependencies.size },
   { clients: 4, lines: 335, modules: 13 }
 );
-enforce(metrics, { clients: 14, lines: 1550, modules: 50 });
+enforce(metrics, { clients: 14, lines: 1730, modules: 50 });

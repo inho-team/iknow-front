@@ -113,6 +113,37 @@ import { TextField } from '@inho-team/iknow-ui';
 }
 ```
 
+## UI 0.5.0의 입력, 대화상자, 탭과 알림
+
+아직 게시되지 않은 UI 0.5.0 후보의 옵션입니다. 모두 선택 사항이며 쓰지 않으면 0.3.0과 마크업과 모양이 같습니다. `styles.css` 다음에 `components.css`를 가져옵니다.
+
+| 컴포넌트 | 옵션 | 사용 방법 |
+| --- | --- | --- |
+| TextField | `id` 생략 | 생략하면 고유한 값을 만듭니다. `label`, `hint`, `error`에 React 노드를 쓸 수 있습니다. |
+| Select | `layout="field"` | 레이블을 위에 두고 `hint`와 `error`를 TextField처럼 연결합니다. 오류가 생겨도 선택값과 포커스가 유지됩니다. `layout` 없이는 `hint`와 `error`를 받지 않습니다. |
+| Dialog, Drawer | `layout="panel"`, `footer` | 머리와 `footer`를 고정하고 본문을 스크롤합니다. 열면 제목으로 포커스를 옮깁니다. 닫기 버튼은 아이콘이며 이름은 `closeLabel`입니다. |
+| Dialog, Drawer, ConfirmDialog | `closeDisabled`, `closeOnBackdrop` | 처리 중에는 `closeDisabled`로 Esc, 닫기, 배경 누르기를 막습니다. 배경을 눌러 닫기는 기본으로 꺼져 있으며 입력이 있는 창에서는 켜지 않습니다. |
+| Dialog, Drawer, ConfirmDialog | `restoreFocus`, `className` | 닫은 뒤 포커스를 받을 요소를 반환합니다. 생략하거나 값이 없으면 연 컨트롤로 돌아갑니다. |
+| ConfirmDialog | `title`, `description`, `cancelLabel`, `closeOnConfirm` | `title`을 지정하면 `target`을 생략할 수 있습니다. 취소 버튼은 `layout="panel"`에서 표시합니다. critical이면 취소에, 아니면 실행 버튼에 첫 포커스를 둡니다. 요청이 끝난 뒤 닫으려면 `closeOnConfirm={false}`를 지정합니다. 이때 실행 버튼은 다시 눌릴 수 있으므로 `onConfirm`에서 중복 요청을 막습니다. 버튼에 처리 중 표시가 필요하면 Dialog의 `footer`에 `loading`을 지정한 Button을 넣습니다. |
+| Tabs | `variant="line"`, `className` | 탭 줄에 밑줄을 두고 넘치면 줄을 바꿉니다. 탭의 `label`에 건수 같은 React 노드를 쓸 수 있습니다. |
+| Toast | `variant="inverse"`, `placement="bottom"` | 본문색을 배경으로 쓰고 화면 아래에 고정합니다. |
+| Toast | `closeButton`, `pauseWhenHidden` | `closeButton={false}`면 동작이 있는 알림에만 닫기를 표시합니다. `pauseWhenHidden`은 탭이 가려진 동안 시간을 멈춥니다. |
+| Toast 항목 | `icon`, `action` | `action`이 있으면 닫을 때까지 남습니다. 동작 뒤에 닫으려면 `onClick`에서 항목을 제거합니다. |
+
+```tsx
+<ConfirmDialog layout="panel" critical open={open} title="장비를 삭제할까요?" description="삭제한 장비는 되돌릴 수 없습니다." action="삭제하기" onClose={close} onConfirm={remove} />
+<Select layout="field" label="부서" error={error} value={team} onChange={change}><option>개발</option></Select>
+```
+
+| 대상 | 변수 |
+| --- | --- |
+| TextField, Select | `--iknow-input-height`, `--iknow-input-padding`, `--iknow-input-radius` |
+| Dialog, Drawer | `--iknow-dialog-width`, `--iknow-dialog-radius`, `--iknow-drawer-width` |
+| Tabs | `--iknow-tab-padding`, `--iknow-tab-panel-gap` |
+| Toast | `--iknow-toast-width`, `--iknow-toast-radius`, `--iknow-toast-offset` |
+
+카드에는 기존 Panel을 사용합니다. 여백은 `className`으로, 모서리와 그림자는 `--iknow-panel-radius`와 `--iknow-elevation-1`로 조정합니다.
+
 ## UI 0.3.0의 공통 컴포넌트
 
 `@inho-team/iknow-ui/styles.css` 다음에 `@inho-team/iknow-ui/components.css`를 한 번 가져옵니다. 간격과 색은 `--iknow-*` 토큰으로 설정합니다. 브라우저의 모달, 선택, 키보드 동작을 활용해 별도의 헤드리스 런타임 의존성 없이 구현했습니다.

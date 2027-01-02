@@ -1,21 +1,29 @@
 'use client';
 import { useId, type ReactNode } from 'react';
-export type Tab = { id: string; label: string; panel: ReactNode };
+export type Tab = { id: string; label: ReactNode; panel: ReactNode };
+function destination(key: string, index: number, count: number) {
+  const next: Record<string, number> = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: count - 1 };
+  return Object.hasOwn(next, key) ? (next[key] + count) % count : undefined;
+}
 export function Tabs({
   items,
   value,
   onChange,
-  label
+  label,
+  variant,
+  className = ''
 }: {
   items: readonly Tab[];
   value: string;
   onChange: (id: string) => void;
   label: string;
+  variant?: 'line';
+  className?: string;
 }) {
   const base = useId();
   const active = items.find((t) => t.id === value) ?? items[0];
   return (
-    <div className="iknow-tabs">
+    <div className={`iknow-tabs ${className}`.trim()} data-variant={variant}>
       <div role="tablist" aria-label={label}>
         {items.map((item, i) => (
           <button
@@ -28,15 +36,9 @@ export function Tabs({
             tabIndex={active === item ? 0 : -1}
             onClick={() => onChange(item.id)}
             onKeyDown={(event) => {
-              const next: Record<string, number> = {
-                ArrowRight: i + 1,
-                ArrowLeft: i - 1,
-                Home: 0,
-                End: items.length - 1
-              };
-              if (!Object.hasOwn(next, event.key)) return;
+              const index = destination(event.key, i, items.length);
+              if (index === undefined) return;
               event.preventDefault();
-              const index = (next[event.key] + items.length) % items.length;
               document.getElementById(base + 't' + index)?.focus();
               onChange(items[index].id);
             }}

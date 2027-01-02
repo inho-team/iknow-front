@@ -107,6 +107,123 @@
     opacity: 0.45;
   }
 }
+/* Options added in UI 0.5.0. Elements without data-layout, data-variant or data-placement keep the rules above. */
+.iknow-dialog[data-layout='panel'] {
+  inline-size: 100%;
+  max-inline-size: min(var(--iknow-dialog-width, var(--iknow-panel-width)), calc(100% - var(--iknow-space-24)));
+  max-block-size: calc(100dvh - var(--iknow-space-24));
+  padding: 0;
+  overflow: auto;
+  border-color: var(--iknow-border);
+  border-radius: var(--iknow-dialog-radius, var(--iknow-control-radius));
+  box-shadow: var(--iknow-elevation-2);
+}
+.iknow-drawer[data-layout='panel'] {
+  max-inline-size: min(var(--iknow-drawer-width, var(--iknow-panel-width)), 100%);
+  max-block-size: 100dvh;
+  border-radius: 0;
+}
+.iknow-dialog[data-layout='panel'] > :is(header, footer) {
+  position: sticky;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--iknow-space-8);
+  padding: var(--iknow-space-12) var(--iknow-space-20);
+  background: var(--iknow-surface);
+}
+.iknow-dialog[data-layout='panel'] > header {
+  inset-block-start: 0;
+  justify-content: space-between;
+  border-block-end: thin solid var(--iknow-border);
+}
+.iknow-dialog[data-layout='panel'] > header > h2 {
+  min-inline-size: 0;
+  margin: 0;
+  font-size: var(--iknow-text-section);
+  line-height: var(--iknow-text-section-leading);
+}
+.iknow-dialog[data-layout='panel'] > header > h2:focus-visible {
+  outline: medium solid var(--iknow-focus);
+  outline-offset: 0.125rem;
+}
+.iknow-dialog[data-layout='panel'] > footer {
+  inset-block-end: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  border-block-start: thin solid var(--iknow-border);
+}
+.iknow-dialog-body {
+  padding: var(--iknow-space-20);
+}
+@media (width < 48rem) {
+  .iknow-drawer[data-layout='panel'] {
+    max-inline-size: 100%;
+    block-size: fit-content;
+    max-block-size: 90dvh;
+    padding-block-end: env(safe-area-inset-bottom);
+  }
+}
+.iknow-tabs[data-variant='line'] > [role='tablist'] {
+  flex-wrap: wrap;
+  gap: 0 var(--iknow-space-4);
+  border-block-end: thin solid var(--iknow-border);
+}
+.iknow-tabs[data-variant='line'] > [role='tablist'] > [role='tab'] {
+  padding: var(--iknow-space-8) var(--iknow-tab-padding, var(--iknow-space-12));
+  border-block-end: 0.125rem solid transparent;
+  background: transparent;
+  color: var(--iknow-muted);
+  cursor: pointer;
+}
+.iknow-tabs[data-variant='line'] > [role='tablist'] > [aria-selected='true'] {
+  border-block-end-color: var(--iknow-action);
+  color: var(--iknow-ink);
+}
+.iknow-tabs[data-variant='line'] > [role='tabpanel'] {
+  padding-block-start: var(--iknow-tab-panel-gap, var(--iknow-space-16));
+}
+.iknow-toast > [aria-hidden] {
+  display: inline-flex;
+  flex: none;
+}
+:where(.iknow-toast > [aria-hidden]) svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+.iknow-toast[data-variant='inverse'] {
+  border-color: transparent;
+  border-radius: var(--iknow-toast-radius, var(--iknow-control-radius));
+  background: var(--iknow-ink);
+  color: var(--iknow-surface);
+  box-shadow: var(--iknow-elevation-2);
+}
+.iknow-toast[data-variant='inverse'] > [role] {
+  flex: 1;
+  min-inline-size: 0;
+}
+.iknow-toast[data-variant='inverse'] > .iknow-ui-button {
+  --iknow-button-ink: currentColor;
+  --iknow-button-background-hover: color-mix(in srgb, currentColor 16%, transparent);
+  flex: none;
+  color: inherit;
+  text-decoration: underline;
+}
+.iknow-toast[data-variant='inverse'] > .iknow-ui-button:focus-visible {
+  outline-color: currentColor;
+}
+.iknow-stack[data-placement='bottom'] {
+  position: fixed;
+  inset: auto 0 calc(var(--iknow-toast-offset, var(--iknow-space-16)) + env(safe-area-inset-bottom));
+  z-index: var(--iknow-z-toast);
+  justify-items: center;
+  padding-inline: var(--iknow-space-16);
+  pointer-events: none;
+}
+.iknow-stack[data-placement='bottom'] > .iknow-toast {
+  inline-size: min(var(--iknow-toast-width, 30rem), 100%);
+  pointer-events: auto;
+}
 @media (forced-colors: active) {
   .iknow-skeleton,
   .iknow-tabs [role='tab'] {
