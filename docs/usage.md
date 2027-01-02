@@ -15,7 +15,7 @@ npm install --save-exact @inho-team/iknow-front@0.6.0
 npm install --save-exact @inho-team/iknow-ui@0.5.0
 ```
 
-UI 0.5.0에는 따로 게시하지 않은 UI 0.4.0 후보의 변경도 포함됩니다. core 0.7.0은 아직 게시되지 않은 후보입니다. 이전 버전에서 올릴 때는 [0.4.0](upgrading/0.4.0.md), [0.5.0](upgrading/0.5.0.md), [0.6.0](upgrading/0.6.0.md), [0.7.0](upgrading/0.7.0.md) 안내를 순서대로 확인합니다.
+UI 0.5.0에는 따로 게시하지 않은 UI 0.4.0 후보의 변경도 포함됩니다. core 0.7.0과 UI 0.6.0은 아직 게시되지 않은 후보입니다. 이전 버전에서 올릴 때는 [0.4.0](upgrading/0.4.0.md), [0.5.0](upgrading/0.5.0.md), [0.6.0](upgrading/0.6.0.md), [0.7.0](upgrading/0.7.0.md) 안내를 순서대로 확인합니다.
 
 설치할 수 있는 버전과 무결성 값은 다음 명령으로 확인합니다. `0.0.0-stage`는 서비스에 설치하지 않습니다.
 

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from 'react';
-import { Button } from './index.js';
+import { Button, type ButtonSize } from './index.js';
 export interface DialogProps {
   open: boolean;
   onClose: () => void;
@@ -14,7 +14,7 @@ export interface DialogProps {
   restoreFocus?: () => HTMLElement | null | undefined;
   className?: string;
 }
-type ModalProps = DialogProps & { drawer?: boolean; confirm?: boolean; describedBy?: string };
+type ModalProps = DialogProps & { drawer?: boolean; confirm?: boolean; simple?: boolean; describedBy?: string };
 function outside(event: MouseEvent<HTMLDialogElement>) {
   const box = event.currentTarget.getBoundingClientRect();
   const { clientX: x, clientY: y } = event;
@@ -40,8 +40,13 @@ function useModal(open: boolean, restoreFocus: DialogProps['restoreFocus']) {
   }, [open]);
   return ref;
 }
+const closeIcon = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <path d="M18 6 6 18M6 6l12 12" />
+  </svg>
+);
 function Modal({ open, onClose, title, children, layout, footer, closeLabel = '닫기', ...options }: ModalProps) {
-  const { closeDisabled, closeOnBackdrop, restoreFocus, className, drawer, confirm, describedBy } = options;
+  const { closeDisabled, closeOnBackdrop, restoreFocus, className, drawer, confirm, simple, describedBy } = options;
   const ref = useModal(open, restoreFocus);
   const pressed = useRef(false);
   const id = useId();
@@ -55,6 +60,7 @@ function Modal({ open, onClose, title, children, layout, footer, closeLabel = '�
       aria-labelledby={id}
       aria-describedby={describedBy}
       data-layout={layout}
+      data-simple={simple ? '' : undefined}
       className={['iknow-dialog', drawer && 'iknow-drawer', className].filter(Boolean).join(' ')}
       onKeyDown={(event) => {
         // Chromium closes on a second Escape even if cancel was prevented.
@@ -79,9 +85,7 @@ function Modal({ open, onClose, title, children, layout, footer, closeLabel = '�
             </h2>
             {!confirm && (
               <Button variant="ghost" size="icon" aria-label={closeLabel} aria-disabled={closeDisabled} onClick={close}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <path d="M18 6 6 18M6 6l12 12" />
-                </svg>
+                {closeIcon}
               </Button>
             )}
           </header>
@@ -107,7 +111,10 @@ export function Dialog(props: DialogProps) {
 export function Drawer(props: DialogProps) {
   return <Modal {...props} drawer />;
 }
-export type ConfirmDialogProps = Omit<DialogProps, 'title' | 'children' | 'footer' | 'closeLabel'> & {
+export type ConfirmDialogProps = Omit<DialogProps, 'title' | 'children' | 'footer' | 'closeLabel' | 'layout'> & {
+  layout?: 'panel' | 'simple';
+  buttonSize?: Exclude<ButtonSize, 'icon'>;
+  buttonClassName?: string;
   action: string;
   onConfirm: () => void;
   critical?: boolean;
@@ -115,26 +122,38 @@ export type ConfirmDialogProps = Omit<DialogProps, 'title' | 'children' | 'foote
   cancelLabel?: string;
   closeOnConfirm?: boolean;
 } & ({ target: string; title?: string } | { target?: undefined; title: string });
-type ConfirmPanelProps = Omit<DialogProps, 'footer'> & Pick<ConfirmDialogProps, 'action' | 'critical' | 'cancelLabel'>;
+type ConfirmPanelProps = Omit<DialogProps, 'footer'> & { simple: boolean } & Pick<
+    ConfirmDialogProps,
+    'action' | 'critical' | 'cancelLabel' | 'buttonSize' | 'buttonClassName'
+  >;
 function ConfirmPanel({
   action,
   critical,
   cancelLabel = '취소',
+  buttonSize,
+  buttonClassName,
   children,
   onConfirm,
   ...props
 }: ConfirmPanelProps & { onConfirm: () => void }) {
   const id = useId();
   const initial = { 'data-initial-focus': '' };
+  const look = { size: buttonSize, className: buttonClassName };
   const cancel = () => {
     if (!props.closeDisabled) props.onClose();
   };
   const footer = (
     <>
-      <Button variant="neutral" aria-disabled={props.closeDisabled} onClick={cancel} {...(critical && initial)}>
+      <Button
+        {...look}
+        variant="neutral"
+        aria-disabled={props.closeDisabled}
+        onClick={cancel}
+        {...(critical && initial)}
+      >
         {cancelLabel}
       </Button>
-      <Button variant={critical ? 'critical' : 'primary'} onClick={onConfirm} {...(!critical && initial)}>
+      <Button {...look} variant={critical ? 'critical' : 'primary'} onClick={onConfirm} {...(!critical && initial)}>
         {action}
       </Button>
     </>
@@ -154,15 +173,19 @@ export function ConfirmDialog({
   description = target && `${target} 대상에 대해 ${action} 작업을 진행할까요?`,
   cancelLabel,
   closeOnConfirm = true,
+  layout,
+  buttonSize,
+  buttonClassName,
   ...props
 }: ConfirmDialogProps) {
   const confirm = () => {
     onConfirm();
     if (closeOnConfirm) props.onClose();
   };
-  if (props.layout) {
+  if (layout) {
+    const look = { layout: 'panel', simple: layout === 'simple', buttonSize, buttonClassName } as const;
     return (
-      <ConfirmPanel {...{ ...props, title, action, critical, cancelLabel }} onConfirm={confirm}>
+      <ConfirmPanel {...{ ...props, ...look, title, action, critical, cancelLabel }} onConfirm={confirm}>
         {description}
       </ConfirmPanel>
     );

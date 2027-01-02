@@ -41,10 +41,16 @@
   overflow-wrap: anywhere;
 }
 .iknow-dialog {
+  /* CSS resets clear the browser's centering and heading weight. */
+  margin: auto;
   max-inline-size: min(var(--iknow-panel-width), calc(100% - var(--iknow-space-24)));
 }
 .iknow-dialog::backdrop {
-  background: color-mix(in srgb, var(--iknow-ink) 44%, transparent);
+  background: var(--iknow-dialog-backdrop, color-mix(in srgb, var(--iknow-ink) 44%, transparent));
+}
+.iknow-dialog > :where(h2),
+.iknow-dialog > :where(header) > :where(h2) {
+  font-weight: var(--iknow-dialog-title-weight, 700);
 }
 .iknow-dialog [data-critical='true'] {
   color: var(--iknow-critical);
@@ -108,7 +114,7 @@
   }
 }
 /* Options added in UI 0.5.0. Elements without data-layout, data-variant or data-placement keep the rules above. */
-.iknow-dialog[data-layout='panel'] {
+.iknow-dialog:where([data-layout='panel']) {
   inline-size: 100%;
   max-inline-size: min(var(--iknow-dialog-width, var(--iknow-panel-width)), calc(100% - var(--iknow-space-24)));
   max-block-size: calc(100dvh - var(--iknow-space-24));
@@ -118,12 +124,12 @@
   border-radius: var(--iknow-dialog-radius, var(--iknow-control-radius));
   box-shadow: var(--iknow-elevation-2);
 }
-.iknow-drawer[data-layout='panel'] {
+.iknow-drawer:where([data-layout='panel']) {
   max-inline-size: min(var(--iknow-drawer-width, var(--iknow-panel-width)), 100%);
   max-block-size: 100dvh;
   border-radius: 0;
 }
-.iknow-dialog[data-layout='panel'] > :is(header, footer) {
+.iknow-dialog:where([data-layout='panel']) > :where(header, footer) {
   position: sticky;
   z-index: 1;
   display: flex;
@@ -132,12 +138,12 @@
   padding: var(--iknow-space-12) var(--iknow-space-20);
   background: var(--iknow-surface);
 }
-.iknow-dialog[data-layout='panel'] > header {
+.iknow-dialog:where([data-layout='panel']) > :where(header) {
   inset-block-start: 0;
   justify-content: space-between;
   border-block-end: thin solid var(--iknow-border);
 }
-.iknow-dialog[data-layout='panel'] > header > h2 {
+.iknow-dialog:where([data-layout='panel']) > :where(header) > :where(h2) {
   min-inline-size: 0;
   margin: 0;
   font-size: var(--iknow-text-section);
@@ -147,7 +153,7 @@
   outline: medium solid var(--iknow-focus);
   outline-offset: 0.125rem;
 }
-.iknow-dialog[data-layout='panel'] > footer {
+.iknow-dialog:where([data-layout='panel']) > :where(footer) {
   inset-block-end: 0;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -156,8 +162,26 @@
 .iknow-dialog-body {
   padding: var(--iknow-space-20);
 }
+/* Added in UI 0.6.0. */
+.iknow-dialog:where([data-simple]) {
+  max-inline-size: min(var(--iknow-dialog-width, 24rem), calc(100% - var(--iknow-space-24)));
+}
+.iknow-dialog:where([data-simple]) > :where(header, footer) {
+  padding: var(--iknow-space-20);
+  border-block: 0;
+}
+.iknow-dialog:where([data-simple]) > :where(header) {
+  padding-block-end: 0;
+}
+.iknow-dialog:where([data-simple]) > :where(.iknow-dialog-body) {
+  padding-block: var(--iknow-space-8) 0;
+  color: var(--iknow-muted);
+}
+.iknow-dialog:where([data-simple]) > :where(footer) > :where(button) {
+  flex: 1 1 7rem;
+}
 @media (width < 48rem) {
-  .iknow-drawer[data-layout='panel'] {
+  .iknow-drawer:where([data-layout='panel']) {
     max-inline-size: 100%;
     block-size: fit-content;
     max-block-size: 90dvh;

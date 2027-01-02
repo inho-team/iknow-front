@@ -2,10 +2,33 @@
 
 ## 미출시
 
-core 0.7.0 후보입니다. 변경 내용과 확인 방법은 [core 0.7.0 안내](docs/upgrading/0.7.0.md)에 있습니다.
+core 0.7.0과 UI 0.6.0 후보입니다. 변경 내용과 확인 방법은 [core 0.7.0 안내](docs/upgrading/0.7.0.md)와 [UI 0.6.0 안내](docs/upgrading/0.6.0.md#ui-050에서-060-후보로)에 있습니다.
 
 ### 추가
 - core에 `fetch`를 주입받는 API 클라이언트용 전송 함수 `createBffFetch`와 오류 응답을 해석하는 `readBffError`를 추가했습니다.
+- UI의 Button에 `size="xl"`, 배경 없는 아이콘 버튼 `bare`와 크기별 모서리·글자, 상태별 글자색, 누름 축소, 초점 링 간격 변수를 추가했습니다.
+- ConfirmDialog에 구분선 없는 `layout="simple"`과 `buttonSize`, `buttonClassName`을 추가했습니다.
+- Banner에 `className`과 `titleId`를, EmptyState와 ErrorState에 `className`을 추가했습니다.
+- 대화상자의 배경 막 색과 제목 굵기 변수를 추가했습니다.
+
+### 변경
+기존 앱의 모양이 달라질 수 있습니다. [이전 모양을 유지하는 방법](docs/upgrading/0.6.0.md#모양이-달라질-수-있는-경우)을 확인합니다.
+
+- Button의 `variant`, `size`, `block`과 Dialog의 `layout` 규칙을 앱의 클래스 하나로 바꿀 수 있습니다. 이전에 무시되던 앱 규칙이 적용될 수 있습니다.
+- Button의 hover 모양은 마우스처럼 hover가 되는 기기에서만 적용합니다.
+- CSS 초기화를 쓰는 앱에서도 Dialog와 ConfirmDialog가 가운데에 놓이고 제목이 굵게 표시됩니다.
+- `layout` 없는 ConfirmDialog에서 critical 실행 버튼의 글자가 hover 중에 읽기 어렵던 문제를 고쳤습니다.
+
+아래 줄은 선언이 달라진 항목을 알리는 API 검사용 표기입니다. 선택 항목만 늘어나 기존 호출은 고치지 않아도 됩니다.
+
+- BREAKING ui 0.6.0 .:Banner
+- BREAKING ui 0.6.0 .:Button
+- BREAKING ui 0.6.0 .:ButtonProps
+- BREAKING ui 0.6.0 .:ButtonSize
+- BREAKING ui 0.6.0 .:EmptyState
+- BREAKING ui 0.6.0 .:ErrorState
+- BREAKING ui 0.6.0 ./dialog:ConfirmDialog
+- BREAKING ui 0.6.0 ./dialog:ConfirmDialogProps
 
 ## UI 0.5.0 (2027-01-02)
 

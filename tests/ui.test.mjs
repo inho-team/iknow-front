@@ -114,3 +114,21 @@ test('new options render names, roles and a link styled as a button', () => {
   assert.match(error, /role="alert"[^>]*data-variant="card"><p>실패<\/p>.*다시 확인/);
   assert.match(render(ui.Banner, { tone: 'critical', title: '중단' }), /role="alert"[^>]*class="iknow-ui-banner"/);
 });
+
+test('UI 0.6.0 options reach the rendered elements', () => {
+  const render = (component, props, ...children) => renderToStaticMarkup(createElement(component, props, ...children));
+  const bare = render(ui.Button, { bare: true, size: 'icon', variant: 'neutral', 'aria-label': '검색' });
+  assert.match(bare, /data-size="icon"[^>]*data-bare=""/);
+  assert.match(render(ui.Button, { size: 'xl' }, '시작'), /data-size="xl"/);
+  const banner = render(ui.Banner, { title: '점검 안내', titleId: 'notice', className: 'wide' }, '오늘 밤');
+  assert.match(banner, /class="iknow-ui-banner wide"/);
+  assert.match(banner, /<p id="notice" class="iknow-ui-banner-title">점검 안내<\/p>/);
+  assert.match(render(ui.Banner, { className: 'wide' }, '안내'), /^<div role="status" data-tone="info" class="wide">/);
+  for (const component of [ui.EmptyState, ui.ErrorState]) {
+    assert.match(render(component, { title: '없음', className: 'wide' }), /^<div[^>]* class="wide">/);
+    assert.match(
+      render(component, { title: '없음', className: 'wide', variant: 'card' }),
+      /^<div[^>]* class="iknow-ui-state wide" data-variant="card">/
+    );
+  }
+});

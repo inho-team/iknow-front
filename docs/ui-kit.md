@@ -104,7 +104,7 @@ UI 0.4.0 후보에서 추가해 0.5.0에 함께 게시한 옵션입니다. 모�
 | Banner | `--iknow-banner-padding`, `--iknow-banner-radius` |
 | EmptyState, ErrorState | `--iknow-state-padding`, `--iknow-state-radius`, `--iknow-state-title-size`, `--iknow-state-title-weight` |
 
-`variant`와 `size`는 버튼에 자기 값을 지정하므로 상위 요소의 변수보다 우선합니다. 특정 모양만 바꿀 때는 같은 선택자를 씁니다. 색을 바꾸면 글자 대비 4.5 이상을 직접 확인합니다.
+`variant`와 `size`는 버튼에 자기 값을 지정하므로 상위 요소의 변수보다 우선합니다. 특정 모양을 모두 바꿀 때는 같은 선택자를, 버튼 하나만 바꿀 때는 [`className`](#ui-060의-버튼과-확인창)을 씁니다. 색을 바꾸면 글자 대비 4.5 이상을 직접 확인합니다.
 
 ```css
 .iknow-ui-button[data-variant='weak'] {
@@ -143,6 +143,62 @@ UI 0.5.0에서 추가한 옵션입니다. 모두 선택 사항이며 쓰지 않�
 | Toast | `--iknow-toast-width`, `--iknow-toast-radius`, `--iknow-toast-offset` |
 
 카드에는 기존 Panel을 사용합니다. 여백은 `className`으로, 모서리와 그림자는 `--iknow-panel-radius`와 `--iknow-elevation-1`로 조정합니다.
+
+## UI 0.6.0의 버튼과 확인창
+
+UI 0.6.0 후보에서 추가한 옵션입니다. 아직 게시하지 않았습니다. 기존 앱에서 달라질 수 있는 모양은 [0.6.0 안내](upgrading/0.6.0.md#ui-050에서-060-후보로)에 정리했습니다.
+
+| 컴포넌트 | 옵션 | 사용 방법 |
+| --- | --- | --- |
+| Button | `size="xl"` | 높이 56px입니다. |
+| Button | `bare` | 어느 상태에서도 배경과 경계를 그리지 않고 아이콘 색만 바꿉니다. `size="icon"`과 함께 쓰고 `aria-label`을 지정합니다. 색은 `variant`를 따릅니다. 켜짐을 표시할 때는 `aria-pressed`와 함께 아이콘 모양도 바꿉니다. |
+| ConfirmDialog | `layout="simple"` | 머리와 아래의 구분선을 없애고 버튼 폭을 같게 맞춥니다. 기본 최대 폭은 24rem입니다. |
+| ConfirmDialog | `buttonSize`, `buttonClassName` | 취소와 실행 버튼에 함께 적용합니다. `layout`을 지정했을 때만 씁니다. |
+| Banner | `className`, `titleId` | `titleId`는 제목 요소의 `id`입니다. 바깥 영역의 `aria-labelledby`에서 가리킬 때 씁니다. |
+| EmptyState, ErrorState | `className` | 바깥 요소에 붙습니다. |
+
+```tsx
+<Button bare size="icon" variant="neutral" aria-label="검색"><SearchIcon /></Button>
+<ConfirmDialog layout="simple" buttonSize="lg" critical open={open} title="장비를 삭제할까요?" action="삭제하기" onClose={close} onConfirm={remove} />
+```
+
+새 변수를 지정하지 않으면 이전과 같은 모양입니다.
+
+| 대상 | 변수 | 기본값 |
+| --- | --- | --- |
+| Button 크기 | `--iknow-button-radius-sm`, `-md`, `-lg`, `-xl` | `--iknow-button-radius` |
+| Button 크기 | `--iknow-button-font-size-sm`, `-md`, `-lg`, `-xl` | `--iknow-button-font-size`, sm은 14px |
+| Button 글자색 | `--iknow-button-ink-hover`, `--iknow-button-ink-pressed` | 평소 글자색. 누름은 hover 값을 따릅니다. |
+| Button 글자색 | `--iknow-button-ink-disabled` | `--iknow-neutral` |
+| Button 동작 | `--iknow-button-press-scale` | `none`. 0.96처럼 지정하면 누를 때 줄어듭니다. |
+| Button 초점 | `--iknow-button-focus-offset` | 3px |
+| `bare` 버튼 | `--iknow-button-bare-ink`, `--iknow-button-bare-ink-hover` | `variant`별 색 |
+| Dialog, Drawer, ConfirmDialog | `--iknow-dialog-backdrop` | 본문색 44% |
+| Dialog, Drawer, ConfirmDialog | `--iknow-dialog-title-weight` | 700 |
+
+크기별 변수는 `:root`에 한 번 지정합니다. 같은 버튼에서는 크기별 변수가 `--iknow-button-radius`와 `--iknow-button-font-size`보다 우선합니다. 상태별 글자색은 `variant`마다 지정합니다. `--iknow-button-press-scale`을 쓰면 `prefers-reduced-motion: reduce`에서 `none`으로 되돌립니다.
+
+```css
+:root {
+  --iknow-button-radius-sm: 6px;
+  --iknow-button-font-size-lg: 17px;
+}
+.iknow-ui-button[data-variant='weak'] {
+  --iknow-button-ink-hover: var(--brand-strong);
+}
+```
+
+Button의 `variant`, `size`, `block`과 Dialog의 `layout` 규칙은 클래스 하나와 우선순위가 같습니다. UI 키트 CSS 다음에 가져온 앱 CSS에서는 `className`에 준 클래스 하나로 모양을 바꿀 수 있습니다. hover, 누름의 배경과 비활성, 초점은 상태까지 적습니다.
+
+```css
+.search-button {
+  padding: 0;
+  background: transparent;
+}
+.search-button:hover {
+  background: var(--brand-soft);
+}
+```
 
 ## UI 0.3.0의 공통 컴포넌트
 
