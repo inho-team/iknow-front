@@ -8,11 +8,12 @@ import {
 } from 'react';
 
 export type ButtonVariant = 'primary' | 'weak' | 'neutral' | 'secondary' | 'critical' | 'ghost' | 'link';
-export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
+export type ButtonSize = 'sm' | 'md' | 'lg' | 'xl' | 'icon';
 export type ButtonProps = ComponentPropsWithRef<'button'> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
   block?: boolean;
+  bare?: boolean;
   loading?: boolean;
   loadingLabel?: ReactNode;
   asChild?: boolean;
@@ -55,6 +56,7 @@ export function Button({
   variant,
   size,
   block,
+  bare,
   loading = false,
   loadingLabel,
   asChild,
@@ -67,7 +69,8 @@ export function Button({
     className: `iknow-ui-button ${className}`.trim(),
     ...(variant && { 'data-variant': variant }),
     ...(size && { 'data-size': size }),
-    ...(block && { 'data-block': '' })
+    ...(block && { 'data-block': '' }),
+    ...(bare && { 'data-bare': '' })
   };
   // A natively disabled button drops keyboard focus, so loading blocks activation instead.
   const halted = { 'aria-disabled': true, onClick: halt };

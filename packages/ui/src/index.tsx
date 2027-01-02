@@ -29,23 +29,28 @@ export function Badge({
 export type StateVariant = 'card' | 'center';
 export type StateTitle = 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p';
 
-const stateLook = (variant?: StateVariant) => variant && { className: 'iknow-ui-state', 'data-variant': variant };
+function stateLook(variant?: StateVariant, className?: string) {
+  if (!variant) return { className };
+  return { className: `iknow-ui-state ${className ?? ''}`.trim(), 'data-variant': variant };
+}
 
 export function EmptyState({
   title,
   description,
   action,
   variant,
+  className,
   titleAs: Title = 'h2'
 }: {
   title: ReactNode;
   description?: ReactNode;
   action?: ReactNode;
   variant?: StateVariant;
+  className?: string;
   titleAs?: StateTitle;
 }) {
   return (
-    <div {...stateLook(variant)}>
+    <div {...stateLook(variant, className)}>
       <Title>{title}</Title>
       {description && <p>{description}</p>}
       {action}
@@ -61,6 +66,7 @@ export function ErrorState({
   action,
   retryLabel = '다시 시도',
   variant,
+  className,
   titleAs: Title = 'h2'
 }: {
   children?: ReactNode;
@@ -70,6 +76,7 @@ export function ErrorState({
   action?: ReactNode;
   retryLabel?: string;
   variant?: StateVariant;
+  className?: string;
   titleAs?: StateTitle;
 }) {
   const actions = (
@@ -79,7 +86,7 @@ export function ErrorState({
     </>
   );
   return (
-    <div role="alert" {...stateLook(variant)}>
+    <div role="alert" {...stateLook(variant, className)}>
       {title && <Title>{title}</Title>}
       {variant && children ? <div>{children}</div> : children}
       {variant && (retry || action) ? <div className="iknow-ui-actions">{actions}</div> : actions}
@@ -93,27 +100,35 @@ export function Banner({
   title,
   icon,
   action,
+  titleId,
+  className,
   children
 }: {
   tone?: 'info' | 'warning' | 'critical';
   title?: ReactNode;
   icon?: ReactNode;
   action?: ReactNode;
+  titleId?: string;
+  className?: string;
   children?: ReactNode;
 }) {
   const role = tone === 'info' ? 'status' : 'alert';
   if (tone !== 'critical' && !title && !icon && !action) {
     return (
-      <div role={role} data-tone={tone}>
+      <div role={role} data-tone={tone} className={className}>
         {children}
       </div>
     );
   }
   return (
-    <div role={role} data-tone={tone} className="iknow-ui-banner">
+    <div role={role} data-tone={tone} className={`iknow-ui-banner ${className ?? ''}`.trim()}>
       {icon && <span aria-hidden="true">{icon}</span>}
       <div className="iknow-ui-banner-text">
-        {title && <p className="iknow-ui-banner-title">{title}</p>}
+        {title && (
+          <p id={titleId} className="iknow-ui-banner-title">
+            {title}
+          </p>
+        )}
         {children}
       </div>
       {action && <div className="iknow-ui-actions">{action}</div>}

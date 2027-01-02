@@ -142,7 +142,9 @@
 }
 
 .iknow-ui-button {
-  transition: background-color var(--iknow-duration-fast) var(--iknow-ease-standard);
+  transition:
+    background-color var(--iknow-duration-fast) var(--iknow-ease-standard),
+    scale var(--iknow-duration-fast) var(--iknow-ease-standard);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -158,14 +160,27 @@
   cursor: pointer;
 }
 
-.iknow-ui-button:enabled:not([aria-disabled='true']):hover,
-a.iknow-ui-button[data-variant]:not([aria-disabled='true']):hover {
-  background: var(--iknow-button-background-hover, var(--iknow-action-hover));
+/* Look rules stay at one class so a later app class wins. State rules add the state: .app-class:hover wins. */
+@media (hover: hover) and (pointer: fine) {
+  .iknow-ui-button:where(:enabled, a[data-variant]):where(:not([aria-disabled='true'], [data-bare])):hover {
+    background: var(--iknow-button-background-hover, var(--iknow-action-hover));
+  }
+  .iknow-ui-button:where(:enabled, a[data-variant]):where(:not([aria-disabled='true']):hover) {
+    color: var(--iknow-button-ink-hover, var(--iknow-button-ink, var(--iknow-action-ink)));
+  }
+}
+.iknow-ui-button:where(:enabled, a[data-variant]):where(:not([aria-disabled='true']):active) {
+  color: var(
+    --iknow-button-ink-pressed,
+    var(--iknow-button-ink-hover, var(--iknow-button-ink, var(--iknow-action-ink)))
+  );
+  scale: var(--iknow-button-press-scale, none);
+  transition-duration: var(--iknow-duration-press);
 }
 
-.iknow-ui-button:is(:disabled, [aria-disabled='true']) {
+.iknow-ui-button:is(:disabled, [aria-disabled='true']:where(:not([data-loading]))) {
   background: var(--iknow-neutral-bg);
-  color: var(--iknow-neutral);
+  color: var(--iknow-button-ink-disabled, var(--iknow-neutral));
   cursor: default;
 }
 
@@ -173,6 +188,9 @@ a.iknow-ui-button[data-variant]:not([aria-disabled='true']):hover {
 .iknow-ui-input:focus-visible {
   outline: 2px solid var(--iknow-focus);
   outline-offset: 3px;
+}
+.iknow-ui-button:focus-visible {
+  outline-offset: var(--iknow-button-focus-offset, 3px);
 }
 
 .iknow-ui-panel {
@@ -266,10 +284,8 @@ a.iknow-ui-button[data-variant]:not([aria-disabled='true']):hover {
   color: var(--iknow-critical);
 }
 
-.iknow-ui-button:enabled:not([aria-disabled='true']):active,
-a.iknow-ui-button[data-variant]:not([aria-disabled='true']):active {
+.iknow-ui-button:where(:enabled, a[data-variant]):where(:not([aria-disabled='true'], [data-bare])):active {
   background: var(--iknow-button-background-pressed, var(--iknow-button-background-hover, var(--iknow-action-pressed)));
-  transition-duration: var(--iknow-duration-press);
 }
 .iknow-ui-panel {
   box-shadow: var(--iknow-elevation-1);
@@ -277,30 +293,31 @@ a.iknow-ui-button[data-variant]:not([aria-disabled='true']):active {
 .iknow-numeric {
   font-variant-numeric: tabular-nums;
 }
-[data-iknow-base] :is(a, button, summary, select):focus-visible {
+[data-iknow-base] :is(a, button, summary, select):where(:not(.iknow-ui-button)):focus-visible {
   outline: 2px solid var(--iknow-focus);
   outline-offset: 3px;
 }
-[data-iknow-base] :is(a, button, summary, select) {
+[data-iknow-base] :is(a, button, summary, select):where(:not(.iknow-ui-button)) {
   box-sizing: border-box;
   min-block-size: var(--iknow-control-height);
   max-inline-size: 100%;
 }
-[data-iknow-base] button:where(.iknow-ui-button) {
-  min-block-size: var(--iknow-button-height, var(--iknow-control-height));
+:where([data-iknow-base], .iknow-shell) :where(.iknow-ui-button) {
+  box-sizing: border-box;
+  max-inline-size: 100%;
 }
-[data-iknow-base] a {
+[data-iknow-base] a:where(:not(.iknow-ui-button)) {
   display: inline-flex;
   align-items: center;
   color: var(--iknow-action);
 }
-/* Options added in UI 0.4.0. Elements without data-variant or data-size keep the rules above. */
-.iknow-ui-button:is([data-variant], [data-size]) {
+/* Options added in UI 0.4.0 and 0.6.0. Elements without data-variant, data-size or data-bare keep the rules above. */
+.iknow-ui-button:where([data-variant], [data-size]) {
   gap: var(--iknow-button-gap, var(--iknow-space-8));
-  min-block-size: var(--iknow-button-height, var(--iknow-control-height));
-  padding-inline: var(--iknow-button-padding, var(--iknow-space-16));
   box-sizing: border-box;
   max-inline-size: 100%;
+  border-radius: var(--button-size-radius, var(--iknow-button-radius, var(--iknow-control-radius)));
+  font-size: var(--button-size-font, var(--iknow-button-font-size, inherit));
   text-align: center;
   text-decoration: none;
 }
@@ -309,65 +326,75 @@ a.iknow-ui-button[data-variant]:not([aria-disabled='true']):active {
   inline-size: var(--iknow-button-icon-size, 1.125rem);
   block-size: var(--iknow-button-icon-size, 1.125rem);
 }
-.iknow-ui-button[data-variant]:not(:where(:disabled, [aria-disabled='true'])) {
-  color: var(--iknow-button-ink, var(--iknow-action-ink));
-}
-.iknow-ui-button[data-variant='weak'] {
+.iknow-ui-button:where([data-variant='weak']) {
   --iknow-button-background: var(--iknow-action-bg);
   --iknow-button-background-hover: color-mix(in srgb, var(--iknow-action-bg) 90%, var(--iknow-action));
   --iknow-button-ink: var(--iknow-action);
 }
-.iknow-ui-button[data-variant='neutral'] {
+.iknow-ui-button:where([data-variant='neutral']) {
   --iknow-button-background: var(--iknow-neutral-bg);
   --iknow-button-background-hover: color-mix(in srgb, var(--iknow-neutral-bg) 92%, var(--iknow-ink));
   --iknow-button-ink: var(--iknow-neutral);
 }
-.iknow-ui-button[data-variant='secondary'] {
+.iknow-ui-button:where([data-variant='secondary']) {
   --iknow-button-background: var(--iknow-surface);
   --iknow-button-background-hover: var(--iknow-neutral-bg);
   --iknow-button-border: var(--iknow-control-border);
   --iknow-button-ink: var(--iknow-ink);
 }
-.iknow-ui-button[data-variant='critical'] {
+.iknow-ui-button:where([data-variant='critical']) {
   --iknow-button-background: var(--iknow-critical);
   --iknow-button-background-hover: color-mix(in srgb, var(--iknow-critical) 88%, var(--iknow-ink));
 }
-.iknow-ui-button:is([data-variant='ghost'], [data-variant='link']) {
+.iknow-ui-button:where([data-variant='ghost'], [data-variant='link']) {
   --iknow-button-background: transparent;
   --iknow-button-background-hover: var(--iknow-neutral-bg);
   --iknow-button-ink: var(--iknow-ink);
 }
-.iknow-ui-button[data-variant='ghost'][aria-pressed='true'] {
+.iknow-ui-button:where([data-variant='ghost'][aria-pressed='true']) {
   --iknow-button-background: var(--iknow-action-bg);
   --iknow-button-ink: var(--iknow-action);
 }
-.iknow-ui-button[data-variant='link'] {
+.iknow-ui-button:where([data-variant='link']) {
   --iknow-button-background-hover: transparent;
   --iknow-button-ink: var(--iknow-action);
   --iknow-button-padding: 0;
 }
-.iknow-ui-button[data-variant='link']:not(:disabled, [aria-disabled='true']):hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .iknow-ui-button:where([data-variant='link']:not(:disabled, [aria-disabled='true'])):hover {
+    text-decoration: underline;
+  }
 }
-.iknow-ui-button[data-size='sm'] {
+.iknow-ui-button:where([data-size='sm']) {
+  --button-size-radius: var(--iknow-button-radius-sm);
+  --button-size-font: var(--iknow-button-font-size-sm);
   --iknow-button-height: 2rem;
   --iknow-button-font-size: var(--iknow-small-size);
   padding-block: 0.125rem;
 }
-.iknow-ui-button[data-size='sm']:not([data-variant='link']) {
+.iknow-ui-button:where([data-size='sm']:not([data-variant='link'])) {
   --iknow-button-padding: var(--iknow-space-12);
 }
-.iknow-ui-button[data-size='md'] {
+.iknow-ui-button:where([data-size='md']) {
+  --button-size-radius: var(--iknow-button-radius-md);
+  --button-size-font: var(--iknow-button-font-size-md);
   --iknow-button-height: 2.5rem;
   padding-block: var(--iknow-space-4);
 }
-.iknow-ui-button[data-size='lg'] {
+.iknow-ui-button:where([data-size='lg']) {
+  --button-size-radius: var(--iknow-button-radius-lg);
+  --button-size-font: var(--iknow-button-font-size-lg);
   --iknow-button-height: 3rem;
 }
-.iknow-ui-button[data-size='lg']:not([data-variant='link']) {
+.iknow-ui-button:where([data-size='xl']) {
+  --button-size-radius: var(--iknow-button-radius-xl);
+  --button-size-font: var(--iknow-button-font-size-xl);
+  --iknow-button-height: 3.5rem;
+}
+.iknow-ui-button:where([data-size='lg'], [data-size='xl']):where(:not([data-variant='link'])) {
   --iknow-button-padding: var(--iknow-space-20);
 }
-.iknow-ui-button[data-size='icon'] {
+.iknow-ui-button:where([data-size='icon']) {
   --iknow-button-icon-size: 1.25rem;
   --iknow-button-padding: 0;
   flex: none;
@@ -375,23 +402,53 @@ a.iknow-ui-button[data-variant]:not([aria-disabled='true']):active {
   padding-block: 0;
 }
 @media (width < 48rem) {
-  .iknow-ui-button:is([data-size='sm'], [data-size='md']) {
+  .iknow-ui-button:where([data-size='sm'], [data-size='md']) {
     --iknow-button-height: var(--iknow-control-height);
   }
 }
-.iknow-ui-button[data-block] {
+.iknow-ui-button:where([data-block]) {
   display: flex;
   inline-size: 100%;
 }
 .iknow-ui-button[data-variant]:is(:disabled, [aria-disabled='true']):not([data-loading]) {
   --iknow-button-border: transparent;
 }
-.iknow-ui-button:is([data-variant='ghost'], [data-variant='link']):is(:disabled, [aria-disabled='true']) {
+.iknow-ui-button:where([data-bare]) {
+  --iknow-button-bare-ink: var(--iknow-action);
+  --iknow-button-bare-ink-hover: var(--iknow-action-hover);
+  border-color: transparent;
+  background: transparent;
+  color: var(--iknow-button-bare-ink);
+}
+.iknow-ui-button:where([data-bare]:is([data-variant='neutral'], [data-variant='secondary'], [data-variant='ghost'])) {
+  --iknow-button-bare-ink: var(--iknow-ink);
+  --iknow-button-bare-ink-hover: var(--iknow-action);
+}
+.iknow-ui-button:where([data-bare][data-variant='neutral']) {
+  --iknow-button-bare-ink: var(--iknow-neutral);
+}
+.iknow-ui-button:where([data-bare][data-variant='critical']) {
+  --iknow-button-bare-ink: var(--iknow-critical);
+  --iknow-button-bare-ink-hover: color-mix(in srgb, var(--iknow-critical) 88%, var(--iknow-ink));
+}
+.iknow-ui-button:where([data-bare][aria-pressed='true']) {
+  --iknow-button-bare-ink: var(--iknow-action);
+}
+@media (hover: hover) and (pointer: fine) {
+  .iknow-ui-button:where([data-bare]:not(:disabled, [aria-disabled='true']):hover) {
+    color: var(--iknow-button-bare-ink-hover);
+  }
+}
+.iknow-ui-button:where([data-bare]:not(:disabled, [aria-disabled='true']):active) {
+  color: var(--iknow-button-bare-ink-hover);
+}
+.iknow-ui-button:where([data-variant='ghost'], [data-variant='link'], [data-bare]):is(
+    :disabled,
+    [aria-disabled='true']:where(:not([data-loading]))
+  ) {
   background: transparent;
 }
-.iknow-ui-button[data-loading]:not(:disabled) {
-  background: var(--iknow-button-background, var(--iknow-action));
-  color: var(--iknow-button-ink, var(--iknow-action-ink));
+.iknow-ui-button[data-loading]:where(:not(:disabled)) {
   cursor: progress;
 }
 .iknow-ui-button-content {
@@ -471,7 +528,7 @@ a.iknow-ui-button[data-variant]:not([aria-disabled='true']):active {
   border: 1px solid color-mix(in srgb, var(--tone-ink) 22%, var(--tone-background));
   border-radius: var(--iknow-banner-radius, var(--iknow-control-radius));
 }
-.iknow-ui-banner[data-tone='info'] {
+.iknow-ui-banner:where([data-tone='info']) {
   color: var(--iknow-ink);
 }
 .iknow-ui-banner > [aria-hidden] {
@@ -509,13 +566,13 @@ a.iknow-ui-button[data-variant]:not([aria-disabled='true']):active {
   color: var(--iknow-muted);
   overflow-wrap: anywhere;
 }
-.iknow-ui-state[data-variant='card'] {
+.iknow-ui-state:where([data-variant='card']) {
   padding: var(--iknow-state-padding, var(--iknow-space-20));
   border: 1px solid var(--iknow-border);
   border-radius: var(--iknow-state-radius, var(--iknow-control-radius));
   background: var(--iknow-surface);
 }
-.iknow-ui-state[data-variant='center'] {
+.iknow-ui-state:where([data-variant='center']) {
   flex: 1;
   place-content: center;
   justify-items: center;
@@ -599,7 +656,7 @@ a.iknow-ui-button[data-variant]:not([aria-disabled='true']):active {
   color: var(--iknow-ink);
   overflow-wrap: anywhere;
 }
-.iknow-shell a {
+.iknow-shell a:where(:not(.iknow-ui-button)) {
   color: var(--iknow-action);
   display: inline-flex;
   align-items: center;
@@ -761,7 +818,7 @@ a.iknow-ui-button[data-variant]:not([aria-disabled='true']):active {
   }
 }
 
-.iknow-shell :is(input, select, textarea, button, form, label, .iknow-toolbar > *) {
+.iknow-shell :is(input, select, textarea, button:where(:not(.iknow-ui-button)), form, label, .iknow-toolbar > *) {
   max-inline-size: 100%;
   box-sizing: border-box;
   min-inline-size: 0;
@@ -779,6 +836,9 @@ a.iknow-ui-button[data-variant]:not([aria-disabled='true']):active {
   border: thin solid var(--iknow-control-border);
   padding: var(--iknow-space-8);
   overflow-wrap: anywhere;
+}
+:where(.iknow-shell .iknow-ui-button) {
+  min-inline-size: 0;
 }
 .iknow-shell {
   overflow-wrap: anywhere;
