@@ -1,6 +1,6 @@
 # @inho-team/iknow-front
 
-React와 Next.js 서비스에서 필요한 기능만 가져다 쓰는 ESM 라이브러리입니다. 공개 npm의 게시 버전은 core 0.6.0과 UI 0.3.0입니다. UI 0.5.0은 후보입니다. core는 zod를 런타임 의존성으로 설치합니다. UI의 React 피어 의존성은 ^19.0.0입니다.
+React와 Next.js 서비스에서 필요한 기능만 가져다 쓰는 ESM 라이브러리입니다. 공개 npm의 게시 버전은 core 0.6.0과 UI 0.3.0입니다. core 0.7.0과 UI 0.5.0은 후보입니다. core는 zod를 런타임 의존성으로 설치합니다. UI의 React 피어 의존성은 ^19.0.0입니다.
 
 | 가져올 경로 | 용도 |
 | --- | --- |
@@ -14,7 +14,7 @@ React와 Next.js 서비스에서 필요한 기능만 가져다 쓰는 ESM 라이
 
 두 번째 인자로 `fetch`를, 세 번째 인자로 `{ requestId }`를 줄 수 있습니다. `requestId`는 백엔드에 `X-Request-Id`로 전달되며, `REQUEST_ID_PATTERN`(영문자·숫자로 시작하는 128자 이하의 `A-Z a-z 0-9 . _ : -`)에 맞지 않으면 요청 전에 `TypeError`를 발생시킵니다. 백엔드가 `iknow-back-web-mvc`의 요청 ID를 켜면 같은 값이 Spring 로그와 문제 응답의 `requestId`에 남습니다.
 
-[공개 npm에서 설치](usage.md#기존-서비스에-설치하기)합니다. 이전 버전에서 올릴 때는 [0.4.0의 요청·오류 옵션](upgrading/0.4.0.md), [0.5.0의 계약·식별자 및 결과 타입](upgrading/0.5.0.md), [0.6.0의 경로 접두사](upgrading/0.6.0.md)를 확인합니다.
+[공개 npm에서 설치](usage.md#기존-서비스에-설치하기)합니다. 이전 버전에서 올릴 때는 [0.4.0의 요청·오류 옵션](upgrading/0.4.0.md), [0.5.0의 계약·식별자 및 결과 타입](upgrading/0.5.0.md), [0.6.0의 경로 접두사](upgrading/0.6.0.md), [0.7.0의 전송 함수](upgrading/0.7.0.md)를 확인합니다.
 
 React 이벤트 핸들러나 기존 데이터 조회 함수에서 필요한 항목을 가져옵니다.
 
@@ -69,6 +69,59 @@ await readApi('/api/items/1', decodeItem, { method: 'PATCH', json: { title } });
 - 호출 경로는 정규화한 뒤에도 같은 출처와 접두사 안에 있어야 합니다. `%2F`와 `%5C`를 구분자로 해석했을 때 접두사를 벗어나는 경로도 거절합니다. `/api/items/a%2Fb`처럼 접두사 안에 머무는 값은 그대로 보냅니다.
 - `pathPrefix`에는 코드에 적은 상수를 사용합니다. 사용자 입력이나 응답에서 받은 값을 넣지 않습니다.
 - 인증 헤더나 `Idempotency-Key`처럼 서비스마다 다른 헤더는 세 번째 인자로 넘기는 함수에서 추가합니다. 이 함수는 받은 `init`의 `signal`, `redirect`, `credentials`를 유지해야 합니다.
+
+### API 클라이언트에 연결하기
+
+core 0.7.0부터 `createBffFetch`로 `fetch`와 호출 방식이 같은 전송 함수를 만들 수 있습니다. openapi-fetch처럼 `fetch`를 주입받는 클라이언트에 넘기면 타입은 클라이언트가, 경로 검사와 제한 시간은 core가 맡습니다.
+
+```ts
+import createClient from 'openapi-fetch';
+import { createBffFetch, readBffError } from '@inho-team/iknow-front/browser';
+import type { paths } from './api-types';
+
+export const api = createClient<paths>({ fetch: createBffFetch({ pathPrefix: '/api/' }) });
+
+api.use({
+  async onResponse({ response }) {
+    if (!response.ok) throw await readBffError(response, parseServiceError);
+  }
+});
+```
+
+- HTTP 오류를 포함한 모든 응답을 `Response` 그대로 돌려주고 본문을 미리 읽지 않습니다. 응답 헤더를 읽거나 본문을 스트림으로 받을 수 있습니다.
+- 호출자의 메서드, 헤더, 본문을 바꾸지 않습니다. `FormData`는 브라우저가 `Content-Type`을 정하도록 그대로 보냅니다. `Accept`도 추가하지 않습니다.
+- 문자열 경로는 `readBffJson`과 같은 규칙으로 검사합니다. `Request`와 `URL` 객체는 현재 페이지와 출처가 같아야 하며 그 경로에 같은 규칙을 적용합니다. 현재 페이지가 없는 서버에서는 두 객체를 거절합니다.
+- `credentials`는 `same-origin`, `cache`는 `no-store`, `redirect`는 `error`가 기본입니다. 두 번째 인자로 바꿀 수 있습니다. `Request`에 지정한 값도 유지하지만 `cache: 'default'`와 `redirect: 'follow'`는 지정하지 않은 것과 구분할 수 없어 기본값을 적용합니다.
+
+| 옵션 | 기본값 | 의미 |
+| --- | --- | --- |
+| `fetch` | 전역 `fetch` | 검사를 마친 요청을 보낼 함수입니다. 받은 `signal`과 `redirect`를 유지해야 합니다. |
+| `pathPrefix` | `/api/v1/` | 허용할 경로입니다. |
+| `timeoutMs` | `5000` | 제한 시간입니다. `false`이면 제한하지 않습니다. |
+| `timeoutUntil` | `body` | `headers`이면 응답 헤더를 받은 뒤 제한을 멈춥니다. 스트림이나 큰 파일을 받을 때 사용합니다. 호출자의 취소는 본문을 읽는 동안에도 적용됩니다. |
+
+업로드하는 시간도 제한에 포함됩니다. 큰 파일을 보내는 클라이언트는 `timeoutMs`를 늘리거나 끕니다.
+
+실패하면 다음 예외가 발생합니다.
+
+| 상황 | 예외 |
+| --- | --- |
+| 응답 헤더를 받기 전에 호출자가 취소함 | `signal`의 취소 사유 그대로 |
+| 응답 헤더를 받기 전에 시간이 지남 | `code`가 `BFF_TIMEOUT`인 `BffError` |
+| 본문을 읽는 중에 취소하거나 시간이 지남 | `response.json()`처럼 본문을 읽는 함수의 예외. 브라우저에서는 보통 둘 다 `AbortError`이므로 이름으로 구분하지 않습니다. 호출자의 `signal.aborted`가 `true`이면 취소, 아니면 시간 초과입니다. |
+| 네트워크 오류 | `fetch`가 던진 예외 그대로 |
+| 허용하지 않은 경로 | `BFF_PATH` 메시지의 `TypeError` |
+
+`readBffError(response, parse)`는 오류 응답을 `code`가 `BFF_HTTP`인 `BffError`로 바꿉니다. `application/problem+json`은 직접 읽고, 다른 JSON 형식은 본문을 `parse`에 넘겨 `BffProblem`으로 바꿉니다. `parse`가 없거나 JSON이 아니면 `status`와 `retryAfter`만 담습니다. 응답 본문을 소비하므로 원문도 필요하면 `response.clone()`을 넘깁니다. 본문을 받는 중에 취소되거나 연결이 끊기면 본문을 읽을 때 발생한 예외를 그대로 던집니다.
+
+```ts
+import type { BffProblem } from '@inho-team/iknow-front/browser';
+
+function parseServiceError(body: unknown): BffProblem | undefined {
+  if (typeof body !== 'object' || body === null || !('errorCode' in body)) return undefined;
+  return typeof body.errorCode === 'string' ? { code: body.errorCode } : undefined;
+}
+```
 
 문제 응답의 `detail`과 필드 메시지는 BFF가 사용자에게 보여도 되는 문구로 만든 경우에만 화면에 표시합니다. 오류 메시지에는 쿼리 문자열과 응답 원문을 넣지 않습니다.
 
