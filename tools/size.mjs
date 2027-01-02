@@ -51,5 +51,5 @@ enforce(metrics, {
   total: 249000,
   largest: 82000,
   core: 7000,
-  ui: 20600
+  ui: 24000
 });

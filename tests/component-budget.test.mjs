@@ -9,10 +9,10 @@ test('UI style tokens and isolated subpath budgets', () => {
   assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|\dpx\b/i);
   for (const [key, budget] of Object.entries({
     layout: 400,
-    table: 1250,
+    table: 1830,
     tabs: 700,
-    toast: 750,
-    dialog: 900,
+    toast: 1220,
+    dialog: 1350,
     select: 360,
     skeleton: 390
   })) {

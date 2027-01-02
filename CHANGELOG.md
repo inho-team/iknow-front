@@ -2,19 +2,27 @@
 
 ## 미출시
 
-core 0.6.0 후보입니다. 변경 내용과 확인 방법은 [0.6.0 안내](docs/upgrading/0.6.0.md)에 있습니다.
+core 0.6.0 후보와 UI 0.4.0 후보입니다. 변경 내용과 확인 방법은 [core 0.6.0 안내](docs/upgrading/0.6.0.md)와 [UI 0.4.0 안내](docs/upgrading/0.4.0.md#ui-030에서-040-후보로)에 있습니다.
 
 ### 추가
 - core의 readBffJson과 readBffResult에 허용 경로를 지정하는 `pathPrefix` 옵션과 PATCH 메서드를 추가했습니다. 기본 접두사는 `/api/v1/`로 유지합니다.
+- UI의 Button에 `variant`, `size`, `block`, `loading`, `loadingLabel`, `asChild`와 `ref` 타입을 추가했습니다.
+- UI에 점이 없는 상태 표시 `Badge`를 추가했습니다.
+- Banner에 `critical`과 제목·아이콘·동작을, EmptyState와 ErrorState에 `variant`, `titleAs`를, ErrorState에 `title`, `action`, `retryLabel`을 추가했습니다.
+- 색 토큰 `--iknow-action-bg`, `--iknow-warning`, `--iknow-warning-bg`를 두 테마에 추가했습니다.
 
 ### 변경
 - `%2F`나 `%5C`를 구분자로 해석하면 허용 접두사를 벗어나는 경로를 요청 전에 거절합니다.
 - 설치 문서를 공개 npm의 게시 버전 기준으로 고쳤습니다.
 
-아래 두 줄은 선언이 달라진 항목을 알리는 API 검사용 표기입니다. 선택 항목만 늘어나 기존 호출은 고치지 않아도 됩니다.
+아래 줄은 선언이 달라진 항목을 알리는 API 검사용 표기입니다. 선택 항목만 늘어나 기존 호출은 고치지 않아도 됩니다.
 
 - BREAKING core 0.6.0 ./browser:BffReadOptions
 - BREAKING core 0.6.0 ./browser:readBffJson
+- BREAKING ui 0.4.0 .:Banner
+- BREAKING ui 0.4.0 .:Button
+- BREAKING ui 0.4.0 .:EmptyState
+- BREAKING ui 0.4.0 .:ErrorState
 
 ## core 0.5.0, UI 0.3.0 (2026-12-31)
 

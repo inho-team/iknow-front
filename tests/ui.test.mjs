@@ -57,3 +57,60 @@ test('state components expose headings, alerts and actions', () => {
   assert.match(render(ui.Banner, { children: 'Info' }), /role="status"/);
   assert.match(render(ui.Banner, { tone: 'warning', children: 'Stop' }), /role="alert"/);
 });
+
+test('markup stays identical to UI 0.3.0 when no new option is used', () => {
+  const render = (component, props, ...children) => renderToStaticMarkup(createElement(component, props, ...children));
+  const retry = () => {};
+  for (const [actual, expected] of [
+    [render(ui.Button, {}, '저장'), '<button type="button" class="iknow-ui-button">저장</button>'],
+    [
+      render(ui.Button, { type: 'submit', className: 'wide', disabled: true, 'data-size': 'x' }, '저장'),
+      '<button disabled="" data-size="x" type="submit" class="iknow-ui-button wide">저장</button>'
+    ],
+    [
+      render(ui.EmptyState, { title: '없음', description: '추가하세요', action: '추가' }),
+      '<div><h2>없음</h2><p>추가하세요</p>추가</div>'
+    ],
+    [
+      render(ui.ErrorState, { retry, contact: '문의' }, '실패'),
+      '<div role="alert">실패<button type="button" class="iknow-ui-button">다시 시도</button><p>문의</p></div>'
+    ],
+    [render(ui.Banner, {}, '안내'), '<div role="status" data-tone="info">안내</div>'],
+    [render(ui.Banner, { tone: 'warning' }, '주의'), '<div role="alert" data-tone="warning">주의</div>'],
+    [
+      render(ui.StatusIndicator, { tone: 'positive' }, '정상'),
+      '<span data-tone="positive" class="iknow-ui-status">정상</span>'
+    ]
+  ]) {
+    const sort = (html) =>
+      html.replace(/<(\w+) ([^>]+)>/g, (_, tag, attrs) => tag + attrs.match(/[\w-]+="[^"]*"/g).sort());
+    assert.equal(sort(actual), sort(expected));
+  }
+});
+
+test('new options render names, roles and a link styled as a button', () => {
+  const render = (component, props, ...children) => renderToStaticMarkup(createElement(component, props, ...children));
+  const loading = render(ui.Button, { loading: true, loadingLabel: '저장 중', variant: 'weak', size: 'sm' }, '저장');
+  assert.match(loading, /aria-disabled="true"[^>]*aria-busy="true"/);
+  assert.doesNotMatch(loading, / disabled=""/);
+  assert.match(loading, /<span aria-hidden="true">저장<\/span><span>저장 중<\/span>/);
+  const link = render(
+    ui.Button,
+    { asChild: true, className: 'outer', block: true },
+    createElement('a', { href: '/next', className: 'inner' }, '이동')
+  );
+  assert.match(link, /^<a [^>]*href="\/next"[^>]*>이동<\/a>$/);
+  assert.match(link, /data-variant="primary"/);
+  assert.match(link, /class="iknow-ui-button outer inner"/);
+  assert.doesNotMatch(link, /type=/);
+  assert.match(render(ui.Badge, { tone: 'warning' }, '확인 필요'), /data-tone="warning" class="iknow-ui-badge"/);
+  const error = render(ui.ErrorState, {
+    title: '실패',
+    titleAs: 'p',
+    variant: 'card',
+    retry() {},
+    retryLabel: '다시 확인'
+  });
+  assert.match(error, /role="alert"[^>]*data-variant="card"><p>실패<\/p>.*다시 확인/);
+  assert.match(render(ui.Banner, { tone: 'critical', title: '중단' }), /role="alert"[^>]*class="iknow-ui-banner"/);
+});
