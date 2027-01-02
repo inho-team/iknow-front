@@ -32,12 +32,13 @@ test('an offline consumer can install and call all published core exports', () =
       if (file.isDirectory()) mkdirSync(target, { recursive: true });
       if (file.isFile()) copyFileSync(path, target);
     }
-    const [pack, zod] = JSON.parse(
+    const [pack, ui, zod] = JSON.parse(
       execFileSync(
         'npm',
         [
           'pack',
           './packages/core',
+          './packages/ui',
           shell ? `"${source}"` : source,
           '--offline',
           '--ignore-scripts',
@@ -48,6 +49,14 @@ test('an offline consumer can install and call all published core exports', () =
         { encoding: 'utf8', shell, env }
       )
     );
+    for (const archive of [pack, ui]) {
+      for (const file of ['LICENSE', 'NOTICE']) {
+        const content = execFileSync('tar', ['-xOf', archive.filename, 'package/' + file], { cwd });
+        assert.deepEqual(content, readFileSync(file));
+      }
+      const json = execFileSync('tar', ['-xOf', archive.filename, 'package/package.json'], { cwd, encoding: 'utf8' });
+      assert.equal(JSON.parse(json).license, 'Apache-2.0');
+    }
     writeFileSync(join(cwd, 'package.json'), '{"private":true,"type":"module"}');
     execFileSync(
       'npm',

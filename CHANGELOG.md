@@ -2,7 +2,7 @@
 
 ## 미출시
 
-core 0.7.0 후보입니다. 변경 내용과 확인 방법은 [core 0.7.0 안내](docs/upgrading/0.7.0.md)에 있습니다.
+이 소스와 core 0.7.0, UI 0.5.1 후보부터 Apache-2.0을 적용합니다. 기존 npm 배포본의 사용 조건은 변경하지 않습니다. [UI 0.5.1 안내](docs/upgrading/0.5.1.md)를 확인하세요. 변경 내용과 확인 방법은 [core 0.7.0 안내](docs/upgrading/0.7.0.md)에 있습니다.
 
 ### 추가
 - core에 `fetch`를 주입받는 API 클라이언트용 전송 함수 `createBffFetch`와 오류 응답을 해석하는 `readBffError`를 추가했습니다.

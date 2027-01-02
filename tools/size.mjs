@@ -50,6 +50,7 @@ enforce(metrics, {
   404: 156000,
   total: 249000,
   largest: 82000,
-  core: 9100,
-  ui: 27000
+  // Allow 4.5 kB for the compressed Apache license and attribution in each tarball.
+  core: 13600,
+  ui: 31500
 });

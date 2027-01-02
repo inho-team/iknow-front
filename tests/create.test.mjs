@@ -10,6 +10,8 @@ test('generated project includes Spring documentation and browser verification',
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const target = join(root, 'sample project');
   const frontDocs = [
+    'LICENSE',
+    'NOTICE',
     'docs/development.md',
     'docs/ui-kit.md',
     'docs/operations.md',
@@ -18,6 +20,10 @@ test('generated project includes Spring documentation and browser verification',
     '.claude/skills/ui-copy/SKILL.md'
   ];
   const backDocs = [
+    'LICENSE',
+    'NOTICE',
+    'tools/central.py',
+    'tools/test_license.py',
     'docs/spring.md',
     'docs/spring-modules.md',
     'docs/workflows.md',

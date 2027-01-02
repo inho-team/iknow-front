@@ -19,6 +19,8 @@ function snapshot(root, paths) {
   return { tree, archive, commit, tags, clean };
 }
 const ui = snapshot(front, [
+  'LICENSE',
+  'NOTICE',
   'package.json',
   'pnpm-lock.yaml',
   'pnpm-workspace.yaml',
@@ -55,6 +57,10 @@ const ui = snapshot(front, [
   '.dependency-cruiser.cjs'
 ]);
 const api = snapshot(resolve(backend), [
+  'LICENSE',
+  'NOTICE',
+  'tools/central.py',
+  'tools/test_license.py',
   'spring',
   'ops',
   'docs/spring.md',
