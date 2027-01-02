@@ -1,5 +1,16 @@
 import { readFileSync } from 'node:fs';
 
+for (const dir of ['.', 'packages/core', 'packages/ui']) {
+  const manifest = JSON.parse(readFileSync(dir + '/package.json', 'utf8'));
+  if (manifest.license !== 'Apache-2.0') throw new Error('Unexpected license in ' + dir);
+  for (const file of ['LICENSE', 'NOTICE']) {
+    const expected = readFileSync(file);
+    if (!expected.length || !expected.equals(readFileSync(dir + '/' + file))) {
+      throw new Error('Check ' + dir + '/' + file);
+    }
+  }
+}
+
 const allowed = new Set([
   'MIT',
   'Apache-2.0',

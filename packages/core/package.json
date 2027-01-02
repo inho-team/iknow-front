@@ -2,8 +2,10 @@
   "name": "@inho-team/iknow-front",
   "version": "0.7.0",
   "description": "Opt-in HTTP and security defaults for React and Next.js applications",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "files": [
+    "LICENSE",
+    "NOTICE",
     "dist"
   ],
   "type": "module",
