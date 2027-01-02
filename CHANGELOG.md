@@ -2,13 +2,16 @@
 
 ## 미출시
 
-UI 0.4.0 후보입니다. 변경 내용과 확인 방법은 [UI 0.4.0 안내](docs/upgrading/0.4.0.md#ui-030에서-040-후보로)에 있습니다.
+UI 0.5.0 후보입니다. UI 0.4.0 후보는 게시하지 않고 0.5.0에 포함합니다. 변경 내용과 확인 방법은 [UI 0.4.0 안내](docs/upgrading/0.4.0.md#ui-030에서-040-후보로)와 [UI 0.5.0 안내](docs/upgrading/0.5.0.md#ui-040-후보에서-050-후보로)에 있습니다.
 
 ### 추가
 - UI의 Button에 `variant`, `size`, `block`, `loading`, `loadingLabel`, `asChild`와 `ref` 타입을 추가했습니다.
 - UI에 점이 없는 상태 표시 `Badge`를 추가했습니다.
 - Banner에 `critical`과 제목·아이콘·동작을, EmptyState와 ErrorState에 `variant`, `titleAs`를, ErrorState에 `title`, `action`, `retryLabel`을 추가했습니다.
 - 색 토큰 `--iknow-action-bg`, `--iknow-warning`, `--iknow-warning-bg`를 두 테마에 추가했습니다.
+- UI의 Dialog, Drawer, ConfirmDialog에 머리와 아래 동작을 고정하는 `layout="panel"`과 닫기·초점 옵션을 추가했습니다.
+- Select에 도움말과 오류를 연결하는 `layout="field"`를, Tabs에 `variant="line"`을, Toast에 `variant="inverse"`, `placement`, 동작 버튼을 추가했습니다.
+- TextField의 `id`를 생략할 수 있고 레이블과 안내에 React 노드를 쓸 수 있습니다.
 
 아래 줄은 선언이 달라진 항목을 알리는 API 검사용 표기입니다. 선택 항목만 늘어나 기존 호출은 고치지 않아도 됩니다.
 
@@ -16,6 +19,15 @@ UI 0.4.0 후보입니다. 변경 내용과 확인 방법은 [UI 0.4.0 안내](do
 - BREAKING ui 0.4.0 .:Button
 - BREAKING ui 0.4.0 .:EmptyState
 - BREAKING ui 0.4.0 .:ErrorState
+- BREAKING ui 0.5.0 .:TextField
+- BREAKING ui 0.5.0 .:TextFieldProps
+- BREAKING ui 0.5.0 ./dialog:ConfirmDialog
+- BREAKING ui 0.5.0 ./dialog:DialogProps
+- BREAKING ui 0.5.0 ./select:Select
+- BREAKING ui 0.5.0 ./tabs:Tab
+- BREAKING ui 0.5.0 ./tabs:Tabs
+- BREAKING ui 0.5.0 ./toast:Notice
+- BREAKING ui 0.5.0 ./toast:Toast
 
 ## core 0.6.0 (2027-01-02)
 
