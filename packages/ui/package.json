@@ -1,6 +1,6 @@
 {
   "name": "@inho-team/iknow-ui",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Shared React UI components and theme tokens for iKnow",
   "license": "Apache-2.0",
   "files": [
