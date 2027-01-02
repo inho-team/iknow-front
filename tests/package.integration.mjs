@@ -69,13 +69,15 @@ test('an offline consumer can install and call all published core exports', () =
       `
       import assert from 'node:assert/strict';
       import { readReadiness } from '@inho-team/iknow-front';
-      import { readBffJson } from '@inho-team/iknow-front/browser';
+      import { createBffFetch, readBffError, readBffJson } from '@inho-team/iknow-front/browser';
       import { parseNoteId } from '@inho-team/iknow-front/ids';
       import { HealthSchema } from '@inho-team/iknow-front/contracts';
       import { standardWebHeaders } from '@inho-team/iknow-front/headers';
       const request = async () => Response.json({ status: 'ok' });
       assert.equal(await readReadiness(new URL('https://example.test'), request), 'ok');
       assert.equal(await readBffJson('/api/v1/test', x => x.status, request), 'ok');
+      const response = await createBffFetch({ fetch: request })('/api/v1/test');
+      assert.equal((await readBffError(response)).code, 'BFF_HTTP');
       assert.ok(parseNoteId("1").ok);
       assert.deepEqual(HealthSchema.parse({ online: true }), { online: true });
       assert.ok(standardWebHeaders().some(h => h.key === 'X-Content-Type-Options'));

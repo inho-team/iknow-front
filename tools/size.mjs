@@ -50,6 +50,6 @@ enforce(metrics, {
   404: 156000,
   total: 249000,
   largest: 82000,
-  core: 7000,
+  core: 9100,
   ui: 24000
 });
