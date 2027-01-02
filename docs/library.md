@@ -106,13 +106,13 @@ api.use({
 
 | 상황 | 예외 |
 | --- | --- |
-| 호출자가 취소함 | `signal`의 취소 사유 그대로 |
+| 응답 헤더를 받기 전에 호출자가 취소함 | `signal`의 취소 사유 그대로 |
 | 응답 헤더를 받기 전에 시간이 지남 | `code`가 `BFF_TIMEOUT`인 `BffError` |
-| 본문을 읽는 중에 시간이 지남 | 본문을 읽는 함수에서 발생하는 브라우저의 예외. 보통 이름이 `TimeoutError`입니다. |
+| 본문을 읽는 중에 취소하거나 시간이 지남 | `response.json()`처럼 본문을 읽는 함수의 예외. 브라우저에서는 보통 둘 다 `AbortError`이므로 이름으로 구분하지 않습니다. 호출자의 `signal.aborted`가 `true`이면 취소, 아니면 시간 초과입니다. |
 | 네트워크 오류 | `fetch`가 던진 예외 그대로 |
 | 허용하지 않은 경로 | `BFF_PATH` 메시지의 `TypeError` |
 
-`readBffError(response, parse)`는 오류 응답을 `code`가 `BFF_HTTP`인 `BffError`로 바꿉니다. `application/problem+json`은 직접 읽고, 다른 JSON 형식은 본문을 `parse`에 넘겨 `BffProblem`으로 바꿉니다. `parse`가 없거나 JSON이 아니면 `status`와 `retryAfter`만 담습니다. 응답 본문을 소비하므로 원문도 필요하면 `response.clone()`을 넘깁니다. 본문을 받는 중에 취소되거나 연결이 끊기면 원래 예외를 던집니다.
+`readBffError(response, parse)`는 오류 응답을 `code`가 `BFF_HTTP`인 `BffError`로 바꿉니다. `application/problem+json`은 직접 읽고, 다른 JSON 형식은 본문을 `parse`에 넘겨 `BffProblem`으로 바꿉니다. `parse`가 없거나 JSON이 아니면 `status`와 `retryAfter`만 담습니다. 응답 본문을 소비하므로 원문도 필요하면 `response.clone()`을 넘깁니다. 본문을 받는 중에 취소되거나 연결이 끊기면 본문을 읽을 때 발생한 예외를 그대로 던집니다.
 
 ```ts
 import type { BffProblem } from '@inho-team/iknow-front/browser';
