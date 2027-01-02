@@ -70,9 +70,48 @@ import { TextField } from '@inho-team/iknow-ui';
 | 로딩 | aria-busy와 진행 문구를 제공하고 반복 제출을 차단합니다. |
 | 빈 목록 | EmptyState에서 다음 동작 하나를 안내합니다. |
 | 오류 | ErrorState로 알리고 제출 후 첫 오류에 포커스를 옮깁니다. TextField의 error로 설명을 연결합니다. 입력 형식은 제출 시 확인하고 수정 후 포커스를 옮길 때 재확인합니다. |
-| 안내 | Banner의 info는 status, warning은 alert를 씁니다. |
+| 안내 | Banner의 info는 status, warning과 critical은 alert를 씁니다. |
 | 비활성 | disabled 또는 aria-disabled와 실행 차단을 함께 사용합니다. |
 | 제외·로그아웃 | 대상을 밝히고 확인을 받은 뒤 요청합니다. 취소하면 변경하지 않습니다. |
+
+## UI 0.4.0의 버튼과 상태 표시
+
+아직 게시되지 않은 UI 0.4.0 후보의 옵션입니다. 모두 선택 사항이며 쓰지 않으면 0.3.0과 마크업과 모양이 같습니다. `styles.css`만 가져오면 됩니다.
+
+| 컴포넌트 | 옵션 | 사용 방법 |
+| --- | --- | --- |
+| Button | `variant` | primary, weak, neutral, secondary(경계선), critical, ghost, link 중에서 고릅니다. ghost에 `aria-pressed`를 주면 켜진 상태를 표시합니다. |
+| Button | `size`, `block` | sm 32px, md 40px, lg 48px, icon 44px 정사각형입니다. 폭 48rem 미만에서는 sm과 md도 44px입니다. icon에는 `aria-label`을 지정합니다. `block`은 폭을 채웁니다. |
+| Button | `loading`, `loadingLabel` | 폭과 포커스를 유지하고 클릭과 양식 제출을 막습니다. `disabled` 대신 `aria-disabled`와 `aria-busy`를 씁니다. 문구가 없으면 점 세 개를 표시하고 원래 이름을 유지합니다. |
+| Button | `asChild` | 자식 링크 하나를 버튼 모양으로 그립니다. 같은 속성은 자식 값이 우선하고 이벤트 핸들러는 자식, 버튼 순으로 모두 실행합니다. `ref`는 자식에 지정합니다. |
+| Badge | `tone` | neutral, info, positive, warning, critical입니다. 점이 필요하면 StatusIndicator를 씁니다. 상태 이름을 글자로 적습니다. |
+| Banner | `tone="critical"`, `title`, `icon`, `action` | 하나라도 지정하면 상자 모양이 됩니다. critical은 alert로 알립니다. 아이콘은 장식으로 처리하므로 제목에 뜻을 적습니다. |
+| EmptyState, ErrorState | `variant`, `titleAs` | card는 상자, center는 가운데 정렬입니다. 제목 단계는 h2가 기본이며 화면 구조에 맞춰 h3~h6 또는 p로 바꿉니다. |
+| ErrorState | `title`, `action`, `retryLabel` | 본문은 children에 적습니다. 다시 시도할 수 없으면 `retry`를 생략하고 `action`에 다른 경로를 둡니다. |
+
+```tsx
+<Button variant="secondary" size="sm" loading={saving} loadingLabel="저장 중">저장</Button>
+<Button asChild variant="link"><a href="/orders">주문 목록</a></Button>
+<ErrorState variant="card" title="목록을 불러오지 못했습니다." retry={reload}>잠시 후 다시 시도해 주세요.</ErrorState>
+```
+
+서비스 고유의 모양은 UI 키트 CSS 다음에 아래 변수를 지정해 맞춥니다.
+
+| 대상 | 변수 |
+| --- | --- |
+| Button | `--iknow-button-` 뒤에 height, padding, radius, gap, icon-size, font-size, font-weight, background, background-hover, background-pressed, border, ink |
+| Badge | `--iknow-badge-radius`, `--iknow-badge-font-size`, `--iknow-badge-font-weight` |
+| Banner | `--iknow-banner-padding`, `--iknow-banner-radius` |
+| EmptyState, ErrorState | `--iknow-state-padding`, `--iknow-state-radius`, `--iknow-state-title-size`, `--iknow-state-title-weight` |
+
+`variant`와 `size`는 버튼에 자기 값을 지정하므로 상위 요소의 변수보다 우선합니다. 특정 모양만 바꿀 때는 같은 선택자를 씁니다. 색을 바꾸면 글자 대비 4.5 이상을 직접 확인합니다.
+
+```css
+.iknow-ui-button[data-variant='weak'] {
+  --iknow-button-background: var(--brand-soft);
+  --iknow-button-ink: var(--brand-strong);
+}
+```
 
 ## UI 0.3.0의 공통 컴포넌트
 

@@ -21,3 +21,5 @@ import { Select } from '@inho-team/iknow-ui/select';
 ```
 
 UI 0.3.0 후보에서 app-shell, admin-shell, dashboard와 range를 독립적으로 가져올 수 있습니다. charts 서브패스를 사용할 때만 recharts@^3.11.3이 필요합니다.
+
+UI 0.4.0 후보는 Button의 모양·크기·로딩·링크 옵션, Badge, Banner와 빈 상태·오류 상태의 상자 모양을 추가합니다. 기존 호출의 모양은 바뀌지 않습니다. 옵션과 CSS 변수는 저장소의 docs/ui-kit.md에 있습니다.

@@ -27,10 +27,12 @@ test('theme parity, WCAG contrast and spacing grid', () => {
       assert.ok(ratio >= target, a + '/' + b + ' contrast ' + ratio);
     }
     for (const bg of ['surface', 'bg']) {
-      for (const fg of ['ink', 'muted', 'action', 'critical']) check(fg, bg);
+      for (const fg of ['ink', 'muted', 'action', 'critical', 'warning']) check(fg, bg);
       for (const fg of ['control-border', 'focus']) check(fg, bg, 3);
     }
-    for (const tone of ['neutral', 'critical', 'positive']) check(tone, tone + '-bg');
+    for (const tone of ['neutral', 'critical', 'positive', 'warning', 'action']) check(tone, tone + '-bg');
+    for (const bg of ['action-bg', 'neutral-bg', 'surface']) check('ink', bg);
+    check('action-ink', 'critical');
     for (const button of ['action', 'action-hover', 'action-pressed']) check('action-ink', button);
   }
   for (const [, name, size] of css.matchAll(/--iknow-space-(\d+): ([\d.]+)rem/g)) {
